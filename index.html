@@ -5,11 +5,11 @@
 <meta name="facebook-domain-verification" content="fsibcgo6hw1c1m80dps94z6joo5lpc" />
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>My Claim Options | Free 60-second check</title>
-<meta name="description" content="Something happen at work? Answer a few quick questions to see what legal options may apply. Free, confidential, no obligation. Not a law firm.">
+<title>My Claim Options | Free 60-second workplace check</title>
+<meta name="description" content="Problem at work? Answer a few quick questions to see what legal options may apply. Free, confidential, no obligation. Not a law firm.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
-<!-- My Claim Options lander, 3D hero redesign (Nov 30 2026). Lead posts to the GHL inbound webhook (Acquired Pro - Legal). -->
+<!-- My Claim Options lander, employment law version (Nov 30 2026), 3D hero. Lead posts to the GHL inbound webhook (Acquired Pro - Legal). -->
 <script>
   window.MCO_CONFIG = {
     DRAFT: false,
@@ -48,7 +48,7 @@ a{color:inherit}
   position:absolute;
   top:0;left:0;right:0;
   height:430px;
-  background:#091220 url('assets/wc-3d-hero.webp') no-repeat 30% 42% / cover;
+  background:#091220 url('assets/emp-3d-hero.webp') no-repeat 22% 40% / cover;
   pointer-events:none;
 }
 .hero-bg::after{
@@ -80,7 +80,7 @@ h1{font-family:Archivo,sans-serif;font-weight:800;font-size:clamp(2rem,7.2vw,3.4
 @media(min-width:900px){
   .mobile-spacer{display:none}
   .hero-wrap{padding-bottom:4.4rem}
-  .hero-bg{height:auto;bottom:0;background-position:left center}
+  .hero-bg{height:auto;bottom:0;background-position:24% center}
   .hero-bg::after{
     background:
       linear-gradient(180deg,rgba(7,13,24,.76) 0%,rgba(7,13,24,.18) 34%,rgba(7,13,24,.06) 72%,rgba(7,13,24,.38) 100%),
@@ -276,9 +276,9 @@ footer p{margin:.55rem 0;line-height:1.55}
 
     <div class="hero-grid">
       <div class="hero-copy">
-        <h1>Hurt on the Job?</h1>
-        <p class="sub">See If a Workplace Claim May Apply</p>
-        <div class="stat-pill">Workers' Comp • Lost Wages • Medical Bills • <span class="hl">Free 60-Second Check</span></div>
+        <h1>Fired or Mistreated at Work?</h1>
+        <p class="sub">See If an Employment Claim May Apply in California</p>
+        <div class="stat-pill">Wrongful Termination • Harassment • Retaliation • <span class="hl">Free 60-Second Check</span></div>
         <div class="mobile-spacer" aria-hidden="true"></div>
       </div>
 
@@ -299,87 +299,31 @@ footer p{margin:.55rem 0;line-height:1.55}
               <p class="q">What happened at work?</p>
               <p class="hint">Tap the closest one to begin.</p>
               <div class="tiles" data-name="kind">
-                <button type="button" class="tile opt-t" data-value="work_incident" aria-label="Something happened while working">
-                  <svg viewBox="0 0 160 120" aria-hidden="true"><rect width="160" height="120" rx="14" fill="#FFF7D6"/><path d="M0 98h160v22H0z" fill="#F5C400" opacity=".32"/><path d="M28 98l14-40 14 40z" fill="#F26B1D"/><path d="M33 84h18M37 72h10" stroke="#fff" stroke-width="5"/><rect x="24" y="96" width="36" height="6" rx="2" fill="#0B1628"/><path d="M78 74c0-20 14-34 32-34s32 14 32 34z" fill="#F5C400" stroke="#0B1628" stroke-width="4" stroke-linejoin="round"/><rect x="72" y="72" width="76" height="10" rx="5" fill="#0B1628"/><path d="M110 40v34" stroke="#0B1628" stroke-width="4"/><path d="M96 46v20M124 46v20" stroke="#D9A900" stroke-width="4" stroke-linecap="round"/></svg>
-                  <span>Something happened while working</span>
-                </button>
-                <button type="button" class="tile opt-t" data-value="pay" aria-label="Pay or overtime problem">
-                  <svg viewBox="0 0 160 120" aria-hidden="true"><rect width="160" height="120" rx="14" fill="#E8F8EE"/><rect x="18" y="34" width="92" height="56" rx="8" fill="#fff" stroke="#16A34A" stroke-width="4"/><circle cx="64" cy="62" r="13" fill="#DCFCE7" stroke="#16A34A" stroke-width="4"/><path d="M64 55v14M60 58h7a3 3 0 0 1 0 6h-6a3 3 0 0 0 0 6h7" stroke="#16A34A" stroke-width="2.4" fill="none"/><circle cx="118" cy="74" r="24" fill="#fff" stroke="#0B1628" stroke-width="4"/><path d="M118 60v14l9 6" stroke="#0B1628" stroke-width="4" stroke-linecap="round" fill="none"/></svg>
-                  <span>Pay or overtime problem</span>
-                </button>
-                <button type="button" class="tile opt-t" data-value="fired" aria-label="Let go unfairly">
+                <button type="button" class="tile opt-t" data-value="fired" aria-label="Fired or forced out">
                   <svg viewBox="0 0 160 120" aria-hidden="true"><rect width="160" height="120" rx="14" fill="#EAF0FB"/><path d="M40 52h80l-6 46H46z" fill="#C8955B" stroke="#0B1628" stroke-width="4" stroke-linejoin="round"/><path d="M40 52l-10-12h80l10 12" fill="#DDB07A" stroke="#0B1628" stroke-width="4" stroke-linejoin="round"/><rect x="56" y="24" width="20" height="30" rx="3" fill="#fff" stroke="#0B1628" stroke-width="3.5"/><path d="M90 20c8 0 12 8 8 16l-8 18-8-18c-4-8 0-16 8-16z" fill="#16A34A" stroke="#0B1628" stroke-width="3"/><rect x="66" y="70" width="28" height="10" rx="2" fill="#fff" opacity=".75"/></svg>
-                  <span>Let go unfairly</span>
+                  <span>Fired or forced out</span>
                 </button>
-                <button type="button" class="tile opt-t" data-value="unfair" aria-label="Treated unfairly or punished for speaking up">
+                <button type="button" class="tile opt-t" data-value="harassment" aria-label="Harassed at work">
                   <svg viewBox="0 0 160 120" aria-hidden="true"><rect width="160" height="120" rx="14" fill="#FDECEC"/><path d="M22 30h70a8 8 0 0 1 8 8v28a8 8 0 0 1-8 8H50l-16 14V74H22a8 8 0 0 1-8-8V38a8 8 0 0 1 8-8z" fill="#fff" stroke="#0B1628" stroke-width="4" stroke-linejoin="round"/><path d="M57 40v16M57 63v2" stroke="#DC2626" stroke-width="6" stroke-linecap="round"/><path d="M104 52h36a6 6 0 0 1 6 6v22a6 6 0 0 1-6 6h-6v12l-12-12h-18a6 6 0 0 1-6-6V58a6 6 0 0 1 6-6z" fill="#FECACA" stroke="#0B1628" stroke-width="4" stroke-linejoin="round"/><path d="M112 66h24M112 74h16" stroke="#0B1628" stroke-width="3.5" stroke-linecap="round"/></svg>
-                  <span>Treated unfairly or punished for speaking up</span>
+                  <span>Harassed at work</span>
+                </button>
+                <button type="button" class="tile opt-t" data-value="retaliation" aria-label="Punished for speaking up">
+                  <svg viewBox="0 0 160 120" aria-hidden="true"><rect width="160" height="120" rx="14" fill="#FFF7D6"/><path d="M30 52h14l40-20v56L44 68H30a6 6 0 0 1-6-6v-4a6 6 0 0 1 6-6z" fill="#F5C400" stroke="#0B1628" stroke-width="4" stroke-linejoin="round"/><path d="M40 68l6 24h12l-4-22" fill="#fff" stroke="#0B1628" stroke-width="4" stroke-linejoin="round"/><path d="M96 46l14-8M98 60h18M96 74l14 8" stroke="#0B1628" stroke-width="4" stroke-linecap="round"/><rect x="112" y="16" width="34" height="42" rx="4" fill="#fff" stroke="#0B1628" stroke-width="3.5"/><path d="M119 28h20M119 36h20M119 44h12" stroke="#DC2626" stroke-width="3" stroke-linecap="round"/></svg>
+                  <span>Punished for speaking up</span>
+                </button>
+                <button type="button" class="tile opt-t" data-value="discrimination" aria-label="Treated differently because of who I am">
+                  <svg viewBox="0 0 160 120" aria-hidden="true"><rect width="160" height="120" rx="14" fill="#E8F8EE"/><circle cx="46" cy="44" r="13" fill="#fff" stroke="#0B1628" stroke-width="4"/><path d="M24 92c0-14 10-24 22-24s22 10 22 24" fill="#fff" stroke="#0B1628" stroke-width="4"/><circle cx="114" cy="44" r="13" fill="#16A34A" stroke="#0B1628" stroke-width="4"/><path d="M92 92c0-14 10-24 22-24s22 10 22 24" fill="#16A34A" stroke="#0B1628" stroke-width="4"/><path d="M72 58h16M72 70h16" stroke="#DC2626" stroke-width="5" stroke-linecap="round"/><path d="M74 78l12-28" stroke="#DC2626" stroke-width="5" stroke-linecap="round"/></svg>
+                  <span>Treated differently because of who I am</span>
                 </button>
               </div>
-              <button type="button" class="opt wide" data-value="other" data-name="kind">Something else at work</button>
+              <button type="button" class="opt wide" data-value="leave" data-name="kind">Problems around medical, pregnancy, or family leave</button>
               <p class="card-foot">Free, confidential case check • No obligation</p>
             </div>
 
-            <!-- 2: when -->
-            <div class="step" data-step="when">
-              <p class="q">When did it happen?</p>
-              <p class="hint">Time limits apply, so timing matters.</p>
-              <div class="opts" data-name="when">
-                <button type="button" class="opt" data-value="0-1m">In the last month</button>
-                <button type="button" class="opt" data-value="1-12m">1 to 12 months ago</button>
-                <button type="button" class="opt" data-value="1-2y">1 to 2 years ago</button>
-                <button type="button" class="opt" data-value="2y+">More than 2 years ago</button>
-              </div>
-              <button type="button" class="back">Back</button>
-            </div>
-
-            <!-- 3a: federal / postal -->
-            <div class="step" data-step="federal">
-              <p class="q">Was this a federal government or U.S. Postal Service job?</p>
-              <div class="opts yn" data-name="federal">
-                <button type="button" class="opt" data-value="no">No</button>
-                <button type="button" class="opt" data-value="yes">Yes</button>
-              </div>
-              <button type="button" class="back">Back</button>
-            </div>
-
-            <!-- 3b: pay type -->
-            <div class="step" data-step="status">
-              <p class="q">How were you paid at that job?</p>
-              <div class="opts" data-name="status">
-                <button type="button" class="opt" data-value="employee">Regular paycheck (W-2)</button>
-                <button type="button" class="opt" data-value="contractor">As a contractor (1099)</button>
-                <button type="button" class="opt" data-value="unsure">Not sure</button>
-              </div>
-              <button type="button" class="back">Back</button>
-            </div>
-
-            <!-- 3c: employer type -->
-            <div class="step" data-step="employer">
-              <p class="q">What kind of employer was it?</p>
-              <div class="opts" data-name="employer">
-                <button type="button" class="opt" data-value="private">A private company or business</button>
-                <button type="button" class="opt" data-value="government">A government agency</button>
-                <button type="button" class="opt" data-value="union">A union job</button>
-                <button type="button" class="opt" data-value="other">Other</button>
-              </div>
-              <button type="button" class="back">Back</button>
-            </div>
-
-            <!-- 4: represented -->
-            <div class="step" data-step="lawyer">
-              <p class="q">Do you already have a lawyer for this?</p>
-              <div class="opts yn" data-name="lawyer">
-                <button type="button" class="opt" data-value="no">No</button>
-                <button type="button" class="opt" data-value="yes">Yes</button>
-              </div>
-              <button type="button" class="back">Back</button>
-            </div>
-
-            <!-- 5: state -->
+            <!-- 2: state (California only) -->
             <div class="step" data-step="state">
-              <p class="q">What state did this happen in?</p>
-              <p class="hint">Pick the state where it happened, even if you live somewhere else now.</p>
+              <p class="q">What state do you work in, or did you work in?</p>
+              <p class="hint">Pick the state where the job is or was.</p>
               <label class="f" for="st">State</label>
               <select class="t" id="st" name="state" required><option value="">Choose your state</option></select>
               <p class="err" id="st-err">Please choose a state.</p>
@@ -387,9 +331,74 @@ footer p{margin:.55rem 0;line-height:1.55}
               <button type="button" class="back">Back</button>
             </div>
 
+            <div class="step" data-step="basis">
+              <p class="q">What do you believe it was connected to?</p>
+              <p class="hint">Pick the one that fits best.</p>
+              <div class="opts" data-name="basis">
+                <button type="button" class="opt" data-value="sexual_harassment">Sexual harassment or unwanted advances</button>
+                <button type="button" class="opt" data-value="pregnancy">Pregnancy</button>
+                <button type="button" class="opt" data-value="disability">A disability, injury, or medical condition</button>
+                <button type="button" class="opt" data-value="protected_trait">My race, age, gender, religion, national origin, or orientation</button>
+                <button type="button" class="opt" data-value="complaint">I complained, reported something, or refused to break the rules</button>
+                <button type="button" class="opt" data-value="leave">Asking for or taking medical or family leave (CFRA/FMLA)</button>
+                <button type="button" class="opt" data-value="no_reason">No reason given, and none of these apply</button>
+              </div>
+              <button type="button" class="back">Back</button>
+            </div>
+
+            <div class="step" data-step="employed">
+              <p class="q">Are you still working there?</p>
+                            <div class="opts" data-name="employed">
+                <button type="button" class="opt" data-value="yes">Yes, I still work there</button>
+                <button type="button" class="opt" data-value="fired">No, I was fired or let go</button>
+                <button type="button" class="opt" data-value="forced_out">No, I felt forced to quit</button>
+              </div>
+              <button type="button" class="back">Back</button>
+            </div>
+
+            <div class="step" data-step="when">
+              <p class="q">When did it happen?</p>
+              <p class="hint">If you left the job, when was your last day? If you still work there, when did it last happen?</p>
+              <div class="opts" data-name="when">
+                <button type="button" class="opt" data-value="0-3m">In the last 3 months</button>
+                <button type="button" class="opt" data-value="3-12m">3 to 12 months ago</button>
+                <button type="button" class="opt" data-value="12m+">More than 12 months ago</button>
+              </div>
+              <button type="button" class="back">Back</button>
+            </div>
+
+            <div class="step" data-step="status">
+              <p class="q">How are (or were) you paid at that job?</p>
+                            <div class="opts" data-name="status">
+                <button type="button" class="opt" data-value="employee">Regular paycheck (W-2)</button>
+                <button type="button" class="opt" data-value="contractor">As a contractor (1099)</button>
+                <button type="button" class="opt" data-value="unsure">Not sure</button>
+              </div>
+              <button type="button" class="back">Back</button>
+            </div>
+
+            <div class="step" data-step="employer">
+              <p class="q">What kind of employer is it?</p>
+                            <div class="opts" data-name="employer">
+                <button type="button" class="opt" data-value="private">A private company or business</button>
+                <button type="button" class="opt" data-value="nonprofit">A nonprofit</button>
+                <button type="button" class="opt" data-value="government">A government agency (city, county, state, or federal)</button>
+              </div>
+              <button type="button" class="back">Back</button>
+            </div>
+
+            <div class="step" data-step="lawyer">
+              <p class="q">Do you already have a lawyer for this?</p>
+                            <div class="opts yn" data-name="lawyer">
+                <button type="button" class="opt" data-value="no">No</button>
+                <button type="button" class="opt" data-value="yes">Yes</button>
+              </div>
+              <button type="button" class="back">Back</button>
+            </div>
+
             <!-- 6: contact + consent -->
             <div class="step" data-step="contact">
-              <p class="q">Last step: where should we call you?</p>
+              <p class="q">Last step: where should we reach you?</p>
               <p class="hint">Only one attorney will contact you. We never sell your details to multiple firms.</p>
               <div class="in-row">
                 <div><label class="f" for="fn">First name</label><input class="t" id="fn" name="first_name" autocomplete="given-name" required></div>
@@ -463,7 +472,7 @@ footer p{margin:.55rem 0;line-height:1.55}
         <div class="how-num">2</div>
         <div class="how-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg></div>
         <h3>Eligibility Review</h3>
-        <p>Not every situation is a fit. Basic timing, state, and job details are checked first.</p>
+        <p>Not every situation is a fit. Timing, state, and job details are checked first.</p>
       </div>
       <div class="how-card">
         <div class="how-num">3</div>
@@ -474,7 +483,7 @@ footer p{margin:.55rem 0;line-height:1.55}
     </div>
 
     <div class="cta-banner">
-      <h3>See What Workplace Claim Options May Apply</h3>
+      <h3>See What Employment Claim Options May Apply</h3>
       <div class="cta-right">
         <a class="cta-btn" href="#quiz">See If You Qualify <span class="arr">→</span></a>
         <span class="cta-sub">100% Free • No Obligation</span>
@@ -485,19 +494,21 @@ footer p{margin:.55rem 0;line-height:1.55}
 
 <section class="blk">
   <p class="eyebrow">What we help with</p>
-  <h2 class="big">When something goes wrong at work, independent legal options may be available.</h2>
+  <h2 class="big">If you were pushed out, harassed, or punished at work, independent legal options may be available.</h2>
   <ul class="chips">
-    <li>Workers' Compensation</li><li>Wrongful Termination</li><li>Unpaid Wages</li><li>Overtime</li>
-    <li>Retaliation</li><li>Harassment</li><li>Discrimination</li><li>Final Paycheck</li>
+    <li>Wrongful Termination</li><li>Sexual Harassment</li><li>Retaliation</li><li>Pregnancy Discrimination</li>
+    <li>Disability Discrimination</li><li>Age Discrimination</li><li>Race Discrimination</li><li>Medical &amp; Family Leave (CFRA/FMLA)</li>
   </ul>
 </section>
 
 <section class="faq-wrap"><div class="blk">
   <h2 class="big">Frequently asked questions</h2>
   <details><summary>Does this cost anything?</summary><p>No. Checking is free, and so is the initial consultation with the participating attorney.</p></details>
-  <details><summary>Are you a law firm?</summary><p>No. My Claim Options is not a law firm and does not provide legal advice. We connect people with independent attorneys who handle workplace matters.</p></details>
+  <details><summary>Are you a law firm?</summary><p>No. My Claim Options is not a law firm and does not provide legal advice. We connect people with independent attorneys who handle employment matters.</p></details>
   <details><summary>How does an attorney reach out?</summary><p>If a situation fits what participating firms handle, one local firm reaches out shortly after submission, usually by phone.</p></details>
-  <details><summary>What if the incident happened in a different state from where a person lives now?</summary><p>Pick the state where the workplace incident happened when asked. State rules depend on where the work took place.</p></details>
+  <details><summary>Who is this for right now?</summary><p>People who work or worked in California as regular W-2 employees for a private company or nonprofit, and who were let go, forced out, or are still being harassed within the last 12 months.</p></details>
+  <details><summary>I was fired with no reason given. Is that enough?</summary><p>On its own, usually not. California jobs are mostly at-will. What matters is whether it was connected to something like harassment, discrimination, retaliation for speaking up, or protected medical or family leave.</p></details>
+  <details><summary>I still work there. Can I still check?</summary><p>Yes, if you are being harassed at work. Many people check while still employed, and the call is confidential.</p></details>
   <details><summary>Is there any obligation to sign up?</summary><p>No. Checking does not commit anyone to anything. With consent, details are shared with one participating attorney, and the caller decides what to do next.</p></details>
 </div></section>
 
@@ -528,15 +539,10 @@ footer p{margin:.55rem 0;line-height:1.55}
   STATES.forEach(function (s) { var o = document.createElement('option'); o.value = s; o.textContent = s; sel.appendChild(o); });
   document.getElementById('tcpa-parties').innerHTML = C.CONSENT_PARTIES;
 
-  function route() {
-    var r = ['kind', 'when'];
-    if (answers.kind === 'work_incident') r.push('federal', 'status');
-    else if (answers.kind === 'pay' || answers.kind === 'fired' || answers.kind === 'unfair') r.push('employer');
-    r.push('lawyer', 'state', 'contact');
-    return r;
-  }
+  var ORDER = ['kind', 'state', 'basis', 'employed', 'when', 'status', 'employer', 'lawyer', 'contact'];
+  function route() { return ORDER; }
   function drawSegs(name) {
-    var r = route(), n = Math.max(r.length, 6), i = r.indexOf(name);
+    var r = route(), n = r.length, i = r.indexOf(name);
     if (name === 'nofit') i = n;
     progLbl.textContent = name === 'nofit' ? 'Complete' : ('Question ' + (i + 1) + ' of ' + r.length);
     segs.innerHTML = '';
@@ -560,7 +566,8 @@ footer p{margin:.55rem 0;line-height:1.55}
       answers[name] = opt.dataset.value;
       track('quiz_' + name);
       if (name === 'kind') track('quiz_start');
-      setTimeout(function () { next(opt.closest('.step').dataset.step); }, 170);
+      var stepName = opt.closest('.step').dataset.step;
+      setTimeout(function () { var dq = hardStop(); if (dq) return stopHere(dq, stepName); next(stepName); }, 170);
       return;
     }
     if (e.target.classList.contains('back')) { var prev = hist.pop(); if (prev) show(prev); return; }
@@ -570,34 +577,46 @@ footer p{margin:.55rem 0;line-height:1.55}
         if (!sel.value) { document.getElementById('st-err').classList.add('show'); return; }
         document.getElementById('st-err').classList.remove('show');
         answers.state = sel.value;
+        var dq = hardStop(); if (dq) return stopHere(dq, from);
       }
       next(from);
     }
   });
 
+  // Buyer criteria: California, W-2, private employer, no lawyer, fired/forced out (or still employed and harassed)
+  // within the last 12 months, tied to a protected reason. Hard stops show the soft not-a-fit screen and send nothing.
+  function hardStop() {
+    if (answers.state && answers.state !== 'California') return 'outside_california';
+    if (answers.basis === 'no_reason') return 'no_protected_reason';
+    if (answers.employed === 'yes' && answers.kind !== 'harassment' && answers.basis !== 'sexual_harassment') return 'still_employed_not_harassment';
+    if (answers.when === '12m+') return 'outside_time_window';
+    if (answers.status === 'contractor') return 'contractor';
+    if (answers.employer === 'government') return 'government_employer';
+    if (answers.lawyer === 'yes') return 'already_represented';
+    return '';
+  }
+  function stopHere(reason, from) {
+    hist.push(from);
+    track('quiz_not_a_fit');
+    document.getElementById('nofit-why').textContent = WHY[reason] || '';
+    show('nofit');
+  }
   function qualify() {
-    var reasons = [], flags = [];
-    if (answers.lawyer === 'yes') reasons.push('already_represented');
-    if (answers.when === '2y+') reasons.push('outside_time_window');
-    if (answers.kind === 'work_incident' && answers.status === 'contractor') reasons.push('contractor');
-    if (answers.federal === 'yes') reasons.push('federal_employee');
-    if (answers.employer === 'government') reasons.push('government_employer');
-    if (answers.employer === 'union') reasons.push('union_job');
-    if (answers.kind === 'other') reasons.push('needs_review');
-    if (answers.employer === 'other') flags.push('employer_type_other');
+    var r = hardStop(), flags = [];
     if (answers.status === 'unsure') flags.push('pay_type_unsure');
-    return { qualified: reasons.length ? 'no' : 'yes', reasons: reasons.join(','), flags: flags.join(',') };
+    if (answers.employer === 'nonprofit') flags.push('nonprofit_employer');
+    return { qualified: r ? 'no' : 'yes', reasons: r, flags: flags.join(',') };
   }
   var WHY = {
-    already_represented: "Since you already have a lawyer, it's best to keep working with them.",
-    outside_time_window: 'Most of these cases have to be started within a set time, and this one may be past it.',
+    outside_california: 'Right now the attorneys we work with only review situations from people who work or worked in California.',
+    no_protected_reason: 'Being let go without a reason usually is not enough on its own. These cases need a connection to things like harassment, discrimination, retaliation, or protected leave.',
+    still_employed_not_harassment: 'Right now, attorneys review situations from people who were let go or forced out, or who are still being harassed at work.',
+    outside_time_window: 'These cases have to be started within a set time, and this one may be past it.',
     contractor: 'Contractor (1099) work is usually handled differently from regular employment.',
-    federal_employee: 'Federal and Postal Service jobs go through a separate federal program.',
-    government_employer: 'Right now we only help people who worked for private companies.',
-    union_job: 'Union jobs usually go through the union first.',
-    needs_review: ''
+    government_employer: 'Right now we only help people who work or worked for private companies and nonprofits.',
+    already_represented: "Since you already have a lawyer, it's best to keep working with them."
   };
-  function caseType() { return answers.kind === 'work_incident' ? 'workers_comp' : (answers.kind === 'other' ? 'other' : 'employment'); }
+  function caseType() { return 'employment'; }
   function params() {
     var p = new URLSearchParams(location.search), o = {};
     ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid','ad_id','adset_id','campaign_id'].forEach(function (k) { if (p.get(k)) o[k] = p.get(k); });
@@ -617,8 +636,8 @@ footer p{margin:.55rem 0;line-height:1.55}
     var btn = document.getElementById('submit'); btn.disabled = true; btn.textContent = 'Sending…';
     var q = qualify(), p = params();
     var quizAnswers = [
-      ['What happened', answers.kind], ['When it happened', answers.when], ['Pay status', answers.status],
-      ['Federal or postal job', answers.federal], ['Employer type', answers.employer], ['Already has a lawyer', answers.lawyer],
+      ['What happened', answers.kind], ['Connected to', answers.basis], ['Still employed', answers.employed],
+      ['When it happened', answers.when], ['Pay status', answers.status], ['Employer type', answers.employer], ['Already has a lawyer', answers.lawyer],
       ['State', answers.state], ['Disqualify reasons', q.reasons], ['Review flags', q.flags], ['Submitted at', new Date().toISOString()],
       ['Landing page', /^https?:$/.test(location.protocol) ? location.origin + location.pathname : ''],
       ['UTM campaign', p.utm_campaign || ''], ['UTM content', p.utm_content || ''], ['Ad id', p.ad_id || '']
@@ -626,7 +645,7 @@ footer p{margin:.55rem 0;line-height:1.55}
     var payload = Object.assign({
       first_name: fn, last_name: ln, phone: ph, email: em, state: answers.state,
       case_type: caseType(), situation: answers.kind, when_it_happened: answers.when,
-      pay_status: answers.status || '', missed_work: '', still_employed: '', federal_job: answers.federal || '',
+      pay_status: answers.status || '', missed_work: '', still_employed: answers.employed || '', federal_job: '', claim_basis: answers.basis || '',
       employer_type: answers.employer || '', employer_size: '', has_lawyer: answers.lawyer, description: '',
       qualified: q.qualified, dq_reasons: q.reasons, review_flags: q.flags,
       tcpa_consent: 'yes',
