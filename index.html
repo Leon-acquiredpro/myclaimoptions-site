@@ -2,438 +2,568 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>My Claim Options — See if you have a workplace claim</title>
-<meta name="description" content="Answer a few quick questions about what happened at work. Free, confidential, about 60 seconds.">
 <meta name="facebook-domain-verification" content="fsibcgo6hw1c1m80dps94z6joo5lpc" />
 <meta name="robots" content="noindex">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
-
-<!--
-  ============================================================================
-  CONFIG — the only things to edit before launch
-  ============================================================================
-  SUBMIT_ENDPOINT : GHL "Inbound Webhook" trigger URL (see ../ghl-setup.md)
-  META_PIXEL_ID   : from the aged/pixel BM once it arrives
-  TRUSTEDFORM     : leave true once a TrustedForm account exists; the script
-                    below records the consent certificate (incl. IP address),
-                    which is what makes each lead TCPA-defensible.
-
-  COMPLIANCE RULE (Dewei): keep sensitive-category wording out of anything Meta
-  can read — visible copy, <title>, meta tags, or event payloads. That's why
-  the copy says "something happened at work" and field keys are neutral.
-  ============================================================================
--->
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>My Claim Options | Free 60-second check</title>
+<meta name="description" content="Something happen at work? Answer a few quick questions to see what legal options may apply. Free, confidential, no obligation. Not a law firm.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<!-- My Claim Options lander, 3D hero redesign (Nov 30 2026). Lead posts to the GHL inbound webhook (Acquired Pro - Legal). -->
 <script>
-  window.JCC_CONFIG = {
-    SUBMIT_ENDPOINT: 'https://services.leadconnectorhq.com/hooks/wnPagD6dmlIWslwqzQUt/webhook-trigger/e0f76b2e-9d62-49b3-b2e2-a482be58f897',
-    META_PIXEL_ID: '',            // e.g. 1234567890
+  window.MCO_CONFIG = {
+    DRAFT: false,
+    SUBMIT_ENDPOINT: 'https://services.leadconnectorhq.com/hooks/wnPagD6dmlIWslwqzQUt/webhook-trigger/e0f76b2e-9d62-49b3-b2e2-a482be58f897',            // live page uses the GHL inbound webhook (Acquired Pro - Legal)
+    THANK_YOU_URL: 'thank-you.html',
+    META_PIXEL_ID: '',
     TRUSTEDFORM: true,
-    // Who the lead consents to be contacted by. Dewei's model: link the consent to a Marketing
-    // Partners page (partners.html) so competitors can't see who the buyers are.
-    // EVERY firm or aggregator that actually buys a lead must be on partners.html, or its calls
-    // aren't covered by the consent. If you change this, update privacy.html and terms.html too.
     CONSENT_PARTIES: 'one of its <a href="partners.html" target="_blank" rel="noopener">marketing partners</a>',
     BRAND: 'My Claim Options',
     OPERATOR: 'Lwin Solutions Pro LLC'
   };
 </script>
-
 <style>
-  :root{
-    --navy:#12233F; --navy-2:#1C3560; --ink:#16202E; --ink-2:#4A5566; --ink-3:#7B8595;
-    --paper:#F7F6F2; --surface:#FFFFFF; --rule:#E3E0D8;
-    --hiviz:#F5C400; --hiviz-deep:#D9A900; --ok:#1E7A4F;
-    --r:14px;
+:root{
+  --navy:#0B1628;--navy-2:#132440;--ink:#131C2B;--ink-2:#4A5568;--ink-3:#718096;
+  --surface:#FFFFFF;--paper:#F5F7FA;--rule:#E2E8F0;--soft:#F7FAFC;
+  --green:#16A34A;--green-dark:#0F8A3E;--green-soft:#ECFDF3;--green-glow:rgba(22,163,74,.28);
+  --r:18px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--surface);color:var(--ink);font-family:"Atkinson Hyperlegible",system-ui,sans-serif;font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:inherit}
+.draft{background:#B42318;color:#fff;text-align:center;font:700 12px/1.3 system-ui;padding:6px 10px;letter-spacing:.02em;position:relative;z-index:20}
+
+/* Full-bleed 3D hero modelled on Fathom MVA reference */
+.hero-wrap{
+  position:relative;
+  background:#091220;
+  color:#fff;
+  padding-bottom:3.4rem;
+  overflow:hidden;
+}
+.hero-bg{
+  position:absolute;
+  top:0;left:0;right:0;
+  height:430px;
+  background:#091220 url('assets/wc-3d-hero.webp') no-repeat 30% 42% / cover;
+  pointer-events:none;
+}
+.hero-bg::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:
+    linear-gradient(180deg,rgba(7,13,24,.78) 0%,rgba(7,13,24,.22) 38%,rgba(7,13,24,.10) 68%,#091220 100%);
+}
+.hero-inner{position:relative;z-index:2;max-width:1120px;margin:0 auto;padding:.95rem 1.15rem 1.4rem}
+
+/* Top transparent header inside hero */
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:.65rem;margin-bottom:.95rem}
+.mark{display:inline-flex;align-items:center;gap:.5rem;text-decoration:none;white-space:nowrap}
+.mark svg{width:28px;height:28px;flex:none}
+.mark b{font-family:Archivo,sans-serif;font-weight:800;font-size:.98rem;letter-spacing:.03em;text-transform:uppercase;color:#fff}
+.top-pill{font-size:.76rem;font-weight:700;color:#CBD5E1;background:rgba(11,22,40,.68);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:.3rem .75rem;backdrop-filter:blur(6px);white-space:nowrap}
+
+/* Two-column desktop hero grid */
+.hero-grid{display:grid;grid-template-columns:1fr;gap:.9rem;align-items:start}
+.hero-copy{padding-top:0}
+h1{font-family:Archivo,sans-serif;font-weight:800;font-size:clamp(2rem,7.2vw,3.4rem);line-height:1.04;letter-spacing:-.025em;margin:0 0 .45rem;color:#fff;text-shadow:0 3px 18px rgba(0,0,0,.65)}
+.sub{font-size:clamp(.98rem,2.6vw,1.24rem);color:#F1F5F9;font-weight:700;margin:0 0 .7rem;max-width:30rem;text-shadow:0 2px 14px rgba(0,0,0,.75)}
+.stat-pill{display:inline-flex;align-items:center;flex-wrap:wrap;gap:.32rem;background:rgba(11,22,40,.82);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:.36rem .85rem;font-size:.82rem;font-weight:700;color:#F8FAFC;backdrop-filter:blur(8px);box-shadow:0 8px 22px rgba(0,0,0,.32)}
+.stat-pill .hl{color:#4ADE80}
+
+/* Mobile visual window so the 3D worker stays clearly visible before the card */
+.mobile-spacer{height:165px}
+@media(min-width:900px){
+  .mobile-spacer{display:none}
+  .hero-wrap{padding-bottom:4.4rem}
+  .hero-bg{height:auto;bottom:0;background-position:left center}
+  .hero-bg::after{
+    background:
+      linear-gradient(180deg,rgba(7,13,24,.76) 0%,rgba(7,13,24,.18) 34%,rgba(7,13,24,.06) 72%,rgba(7,13,24,.38) 100%),
+      linear-gradient(95deg,rgba(7,13,24,.58) 0%,rgba(7,13,24,.08) 48%,rgba(7,13,24,.45) 100%);
   }
-  *{box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%}
-  body{margin:0;background:var(--paper);color:var(--ink);font-family:"Atkinson Hyperlegible",system-ui,sans-serif;font-size:18px;line-height:1.5;-webkit-font-smoothing:antialiased}
-  button,input,select{font:inherit;color:inherit}
-  a{color:inherit}
+  .hero-inner{padding:1.3rem 1.5rem 2.2rem}
+  .topbar{margin-bottom:1.35rem}
+  .mark b{font-size:1.05rem}
+  .top-pill{font-size:.8rem;padding:.34rem .85rem}
+  .hero-grid{grid-template-columns:1.1fr .9fr;gap:2.2rem;align-items:start}
+  .hero-copy{padding-top:1.1rem}
+  .stat-pill{font-size:.88rem;padding:.4rem .95rem}
+}
 
-  /* hazard-stripe top edge: the one visual flourish, says "workplace" before a word is read */
-  .stripe{height:6px;background:repeating-linear-gradient(-45deg,var(--hiviz) 0 14px,var(--navy) 14px 28px)}
+/* Floating white quiz card with emerald green header */
+.card{
+  background:#fff;
+  color:var(--ink);
+  border-radius:20px;
+  box-shadow:0 24px 54px -12px rgba(0,0,0,.58),0 0 0 1px rgba(255,255,255,.15);
+  overflow:hidden;
+  max-width:460px;
+  width:100%;
+  margin:0 auto;
+}
+.card-h{
+  background:linear-gradient(135deg,#1DB954 0%,#128C43 100%);
+  color:#fff;
+  text-align:center;
+  padding:.95rem 1rem .9rem;
+}
+.card-h b{display:block;font-family:Archivo,sans-serif;font-size:1.38rem;font-weight:800;letter-spacing:-.01em}
+.card-h span{display:block;font-size:.86rem;color:#E6FCEB;font-weight:700;margin-top:.12rem}
+.card-b{padding:1rem 1.15rem 1.25rem}
 
-  header{background:var(--navy);color:#fff}
-  header .in{max-width:40rem;margin:0 auto;padding:.9rem 1.1rem;display:flex;align-items:center;justify-content:space-between;gap:1rem}
-  .mark{display:flex;align-items:center;gap:.55rem;text-decoration:none}
-  .mark svg{width:30px;height:30px;flex:none}
-  .mark b{font-family:Archivo,sans-serif;font-weight:800;font-size:1.08rem;letter-spacing:-.01em}
-  .pill{font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--hiviz);white-space:nowrap}
+/* Progress bar + step counter */
+.prog-row{display:flex;align-items:center;gap:.7rem;margin:0 0 .95rem}
+.prog-lbl{font-size:.78rem;font-weight:700;color:var(--ink-3);white-space:nowrap}
+.segs{display:flex;gap:5px;flex:1}
+.segs i{flex:1;height:6px;border-radius:99px;background:#E6EAEF;transition:background .25s}
+.segs i.on{background:var(--green)}
 
-  main{max-width:40rem;margin:0 auto;padding:1.4rem 1.1rem 2.5rem}
+.step{display:none;animation:in .24s ease}.step.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+.q{font-family:Archivo,sans-serif;font-weight:800;font-size:1.28rem;line-height:1.2;letter-spacing:-.01em;margin:0 0 .25rem;color:var(--navy);text-align:center}
+.hint{color:var(--ink-3);font-size:.9rem;margin:0 0 .9rem;text-align:center}
 
-  .hero h1{font-family:Archivo,sans-serif;font-weight:800;font-size:clamp(1.75rem,6.4vw,2.35rem);line-height:1.08;letter-spacing:-.022em;margin:.4rem 0 .6rem;text-wrap:balance}
-  .hero h1 span{background:linear-gradient(transparent 62%,var(--hiviz) 62%);padding:0 .08em}
-  .hero p{margin:0;color:var(--ink-2);font-size:1.02rem}
-  .checks{display:flex;flex-wrap:wrap;gap:.4rem .9rem;margin:.9rem 0 0;padding:0;list-style:none;font-size:.9rem;color:var(--ink-2)}
-  .checks li{display:flex;align-items:center;gap:.35rem}
-  .checks svg{width:16px;height:16px;color:var(--ok)}
+/* 2x2 Picture tiles */
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:.65rem}
+.tile{
+  all:unset;box-sizing:border-box;cursor:pointer;
+  background:#fff;border:1.5px solid #E2E8F0;border-radius:14px;
+  padding:.65rem .55rem .75rem;text-align:center;
+  display:flex;flex-direction:column;align-items:center;gap:.4rem;
+  box-shadow:0 2px 6px rgba(15,23,42,.04);
+  transition:transform .12s,border-color .12s,box-shadow .12s,background .12s;
+}
+.tile svg{width:100%;max-width:124px;height:auto;aspect-ratio:4/3}
+.tile span{font-weight:700;font-size:.9rem;line-height:1.2;color:var(--ink)}
+.tile:hover,.tile:focus-visible{border-color:var(--green);background:var(--green-soft);box-shadow:0 6px 16px -6px var(--green-glow);transform:translateY(-1px)}
+.tile.sel{border-color:var(--green);background:var(--green-soft);box-shadow:0 0 0 2px var(--green-glow)}
 
-  .card{margin-top:1.3rem;background:var(--surface);border:1px solid var(--rule);border-radius:var(--r);box-shadow:0 18px 40px -30px rgba(18,35,63,.45);overflow:hidden}
-  .progress{height:5px;background:#EEEBE3}
-  .progress i{display:block;height:100%;width:0;background:var(--hiviz-deep);transition:width .35s ease}
-  .step{display:none;padding:1.35rem 1.2rem 1.4rem}
-  .step.on{display:block;animation:in .28s ease both}
-  @keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-  .q{font-family:Archivo,sans-serif;font-weight:800;font-size:1.28rem;line-height:1.2;letter-spacing:-.01em;margin:0 0 .3rem}
-  .hint{margin:0 0 1rem;color:var(--ink-3);font-size:.92rem}
+.opts{display:grid;gap:.55rem}
+.opt{
+  all:unset;box-sizing:border-box;cursor:pointer;
+  display:flex;align-items:center;justify-content:space-between;gap:.75rem;width:100%;
+  background:var(--soft);border:1.5px solid #E2E8F0;border-radius:12px;
+  padding:.92rem 1rem;font-weight:700;font-size:.98rem;color:var(--ink);
+  transition:border-color .12s,background .12s;
+}
+.opt:after{content:"";width:18px;height:18px;flex:none;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23718096' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M4 10h12M11 5l5 5-5 5'/%3E%3C/svg%3E")}
+.opt:hover,.opt:focus-visible{border-color:var(--green);background:var(--green-soft)}
+.opt.sel{border-color:var(--green);background:var(--green-soft)}
+.opts.yn{grid-template-columns:1fr 1fr}.opts.yn .opt{justify-content:center}.opts.yn .opt:after{display:none}
+.opt.wide{margin-top:.65rem;justify-content:center;font-size:.92rem;padding:.72rem 1rem}
+.opt.wide:after{display:none}
+.card-foot{text-align:center;font-size:.76rem;color:var(--ink-3);margin:.75rem 0 0}
+.back{all:unset;cursor:pointer;color:var(--ink-3);font-size:.88rem;margin-top:.85rem;display:inline-block}
+.back:before{content:"← "}
 
-  .opts{display:grid;gap:.6rem}
-  .opt{display:flex;align-items:center;justify-content:space-between;gap:.8rem;width:100%;text-align:left;padding:1rem 1.05rem;border:2px solid var(--rule);border-radius:12px;background:#fff;cursor:pointer;font-weight:700;font-size:1.02rem;min-height:58px;transition:border-color .15s,background .15s,transform .08s}
-  .opt:hover{border-color:var(--navy-2)}
-  .opt:active{transform:scale(.99)}
-  .opt.sel{border-color:var(--navy);background:#FFF9DB}
-  .opt svg{width:20px;height:20px;flex:none;color:var(--ink-3)}
+label.f{display:block;font-weight:700;font-size:.88rem;margin:.65rem 0 .25rem;color:var(--ink)}
+.t{width:100%;padding:.8rem .85rem;border:1.5px solid #CBD5E1;border-radius:12px;background:#fff;font-size:1rem;transition:border-color .12s}
+.t:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px var(--green-glow)}
+.in-row{display:grid;grid-template-columns:1fr 1fr;gap:.55rem}
+.consent{margin:.85rem 0 .65rem;background:var(--paper);border:1px solid var(--rule);border-radius:12px;padding:.75rem .8rem;font-size:.77rem;line-height:1.4;color:var(--ink-2)}
+.consent label{display:flex;gap:.55rem;align-items:flex-start;cursor:pointer}
+.consent input{width:20px;height:20px;flex:none;margin-top:2px;accent-color:var(--green)}
+.consent a{color:var(--navy);font-weight:700}
+.go{width:100%;border:0;border-radius:999px;background:linear-gradient(135deg,#1DB954 0%,#128C43 100%);color:#fff;font-family:Archivo,sans-serif;font-weight:800;font-size:1.05rem;padding:.95rem 1.2rem;cursor:pointer;box-shadow:0 8px 20px -6px rgba(22,163,74,.5);transition:transform .1s,filter .12s}
+.go:hover{filter:brightness(1.04)}.go:active{transform:scale(.99)}.go:disabled{opacity:.6;cursor:wait}
+.err{display:none;color:#B42318;font-size:.85rem;font-weight:700;margin:.35rem 0 0}.err.show{display:block}
+.secure{display:flex;align-items:center;justify-content:center;gap:.35rem;color:var(--ink-3);font-size:.8rem;margin:.6rem 0 0}
+.done{text-align:center;padding:.5rem .2rem}
+.done h2{font-family:Archivo,sans-serif;color:var(--navy);margin:.4rem 0 .35rem;font-size:1.35rem}
+.done p{color:var(--ink-2);margin:.45rem 0;font-size:.95rem}
+.done a{color:var(--green-dark);font-weight:700}
 
-  label.f{display:block;font-weight:700;font-size:.9rem;margin:.85rem 0 .3rem}
-  .in-row{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
-  input.t,select.t,textarea.t{width:100%;padding:.85rem .9rem;border:2px solid var(--rule);border-radius:10px;background:#fff;font-size:1.02rem;min-height:52px}
-  textarea.t{font:inherit;resize:vertical;margin-bottom:.4rem}
-  input.t:focus,select.t:focus,textarea.t:focus{outline:none;border-color:var(--navy)}
-  .done a{color:var(--navy);font-weight:600}
-  .err{color:#B42318;font-size:.86rem;margin:.35rem 0 0;display:none}
-  .err.show{display:block}
+/* Floating white trust pill overlapping bottom of hero */
+.trust-float-wrap{position:relative;z-index:5;max-width:680px;margin:-1.95rem auto 0;padding:0 1rem}
+.trust-float{
+  background:#fff;border-radius:16px;padding:.9rem 1.2rem;
+  box-shadow:0 16px 38px -10px rgba(11,22,40,.18),0 2px 6px rgba(11,22,40,.06);
+  display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;text-align:center;
+}
+.trust-float .tf-item{display:flex;flex-direction:column;align-items:center;gap:.25rem;font-size:.82rem;font-weight:700;color:var(--navy);line-height:1.25}
+.trust-float .tf-item span{font-weight:400;font-size:.76rem;color:var(--ink-3)}
+.trust-float svg{width:22px;height:22px;color:var(--green)}
+@media(max-width:520px){
+  .trust-float{padding:.8rem .6rem;gap:.35rem}
+  .trust-float .tf-item{font-size:.75rem}
+  .trust-float .tf-item span{display:none}
+}
 
-  .go{margin-top:1.1rem;width:100%;padding:1.05rem;border:0;border-radius:12px;background:var(--hiviz);color:var(--navy);font-family:Archivo,sans-serif;font-weight:800;font-size:1.1rem;cursor:pointer;min-height:58px;box-shadow:0 3px 0 var(--hiviz-deep)}
-  .go:active{transform:translateY(2px);box-shadow:0 1px 0 var(--hiviz-deep)}
-  .go[disabled]{opacity:.6;cursor:wait}
-  .back{margin-top:.8rem;background:none;border:0;color:var(--ink-3);font-size:.9rem;cursor:pointer;padding:.3rem 0;text-decoration:underline}
+/* How It Works section matching the Fathom MVA reference */
+.how-sec{background:var(--paper);padding:3.4rem 1.2rem 3rem}
+.sec-in{max-width:980px;margin:0 auto}
+.sec-title{text-align:center;font-family:Archivo,sans-serif;font-weight:800;font-size:clamp(1.7rem,4.5vw,2.25rem);letter-spacing:-.02em;color:var(--navy);margin:0}
+.sec-line{width:44px;height:4px;border-radius:99px;background:var(--green);margin:.55rem auto 2.2rem}
+.how-grid{display:grid;grid-template-columns:1fr;gap:1.2rem;position:relative}
+@media(min-width:760px){
+  .how-grid{grid-template-columns:repeat(3,1fr);gap:1.5rem}
+  .how-grid::before{content:"";position:absolute;top:16px;left:16%;right:16%;height:2px;background:#A7F3D0;z-index:0}
+}
+.how-card{
+  position:relative;z-index:1;background:#fff;border-radius:16px;padding:1.9rem 1.25rem 1.4rem;
+  text-align:center;border:1px solid #E6ECF2;box-shadow:0 8px 24px -12px rgba(11,22,40,.12);
+}
+.how-num{
+  width:32px;height:32px;border-radius:50%;background:var(--green);color:#fff;
+  font-family:Archivo,sans-serif;font-weight:800;font-size:.95rem;
+  display:grid;place-items:center;margin:-2.9rem auto .95rem;box-shadow:0 0 0 5px var(--paper);
+}
+.how-ico{width:46px;height:46px;border-radius:12px;background:var(--green-soft);color:var(--green-dark);display:grid;place-items:center;margin:0 auto .75rem}
+.how-ico svg{width:24px;height:24px}
+.how-card h3{font-family:Archivo,sans-serif;font-size:1.08rem;color:var(--navy);margin:0 0 .35rem}
+.how-card p{font-size:.92rem;color:var(--ink-2);margin:0;line-height:1.45}
 
-  .consent{margin:.9rem 0 0;font-size:.74rem;line-height:1.45;color:var(--ink-3)}
-  .consent label{display:flex;gap:.55rem;align-items:flex-start;cursor:pointer}
-  .consent input{margin-top:.2rem;width:18px;height:18px;flex:none;accent-color:var(--navy)}
+/* Dark navy CTA banner below How It Works */
+.cta-banner{
+  margin-top:2rem;background:var(--navy);color:#fff;border-radius:18px;
+  padding:1.65rem 1.8rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.2rem;
+  box-shadow:0 18px 40px -16px rgba(11,22,40,.45);
+}
+.cta-banner h3{font-family:Archivo,sans-serif;font-size:clamp(1.25rem,3.5vw,1.65rem);margin:0;line-height:1.18;max-width:26rem}
+.cta-right{text-align:center}
+.cta-btn{
+  display:inline-flex;align-items:center;gap:.65rem;text-decoration:none;
+  background:linear-gradient(135deg,#1DB954 0%,#128C43 100%);color:#fff;
+  font-family:Archivo,sans-serif;font-weight:800;font-size:1rem;
+  padding:.85rem 1.4rem;border-radius:999px;box-shadow:0 8px 20px -6px rgba(22,163,74,.55);
+}
+.cta-btn span.arr{width:24px;height:24px;border-radius:50%;background:rgba(0,0,0,.22);display:grid;place-items:center;font-size:.9rem}
+.cta-sub{display:block;font-size:.76rem;color:#94A3B8;margin-top:.35rem}
+@media(max-width:640px){.cta-banner{justify-content:center;text-align:center;padding:1.4rem 1.2rem}}
 
-  .done{text-align:center;padding:2rem 1.2rem}
-  .done .tick{width:56px;height:56px;margin:0 auto 1rem;border-radius:50%;background:#E4F3EB;display:grid;place-items:center}
-  .done .tick svg{width:28px;height:28px;color:var(--ok)}
-  .done h2{font-family:Archivo,sans-serif;font-weight:800;font-size:1.5rem;margin:0 0 .5rem}
-  .done p{color:var(--ink-2);margin:.4rem 0 0}
+/* What we help with + FAQ */
+.blk{max-width:860px;margin:0 auto;padding:2.6rem 1.2rem}
+.eyebrow{font-size:.75rem;letter-spacing:.18em;font-weight:700;color:var(--green-dark);text-transform:uppercase;margin:0 0 .35rem}
+h2.big{font-family:Archivo,sans-serif;font-weight:800;font-size:clamp(1.45rem,4vw,1.85rem);line-height:1.15;letter-spacing:-.02em;color:var(--navy);margin:0 0 .65rem}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;padding:0;list-style:none;margin:.9rem 0 0}
+.chips li{background:#fff;border:1px solid var(--rule);border-radius:999px;padding:.4rem .85rem;font-size:.88rem;font-weight:700;color:var(--navy)}
+.faq-wrap{background:var(--paper)}
+details{border-bottom:1px solid var(--rule);padding:.9rem 0}
+summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:1rem;color:var(--navy)}
+summary:after{content:"+";font-size:1.3rem;line-height:1;color:var(--green-dark)}
+details[open] summary:after{content:" to "}
+details p{color:var(--ink-2);margin:.55rem 0 0;font-size:.96rem}
 
-  .how{margin-top:2rem}
-  .how h2{font-family:Archivo,sans-serif;font-weight:800;font-size:1.15rem;margin:0 0 .8rem}
-  .how ol{margin:0;padding:0;list-style:none;counter-reset:s;display:grid;gap:.75rem}
-  .how li{counter-increment:s;display:grid;grid-template-columns:34px 1fr;gap:.7rem;align-items:start;color:var(--ink-2);font-size:.97rem}
-  .how li::before{content:counter(s);width:34px;height:34px;border-radius:50%;background:var(--navy);color:var(--hiviz);display:grid;place-items:center;font-family:Archivo,sans-serif;font-weight:800}
-  .how b{color:var(--ink)}
-
-  /* "What we help with" cards + FAQ, laid out like justiceguys.com */
-  .wide{max-width:64rem;margin:0 auto;padding:0 1.1rem}
-  .cases{background:var(--surface);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin-top:2.6rem;padding:2.8rem 0 3rem}
-  .cases h2,.faq h2{font-family:Archivo,sans-serif;font-weight:800;font-size:clamp(1.45rem,4.6vw,2rem);line-height:1.15;letter-spacing:-.02em;text-align:center;margin:0 auto .7rem;max-width:34rem;text-wrap:balance}
-  .cases .lede{max-width:44rem;margin:0 auto;text-align:center;color:var(--ink-2);font-size:.98rem}
-  .grid{list-style:none;margin:2.2rem 0 0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}
-  @media(min-width:760px){.grid{grid-template-columns:repeat(4,1fr);gap:1.4rem}}
-  .grid li{background:var(--surface);border:1px solid var(--rule);border-radius:var(--r);box-shadow:0 18px 34px -24px rgba(18,35,63,.4);padding:1.3rem .8rem 1.5rem;display:flex;flex-direction:column;align-items:center;gap:1rem;text-align:center}
-  .grid h3{font-family:Archivo,sans-serif;font-weight:800;font-size:1rem;line-height:1.2;margin:0;min-height:2.4em;display:flex;align-items:center}
-  .grid .ico{width:76px;height:76px;border-radius:18px;background:var(--hiviz);display:grid;place-items:center}
-  .grid .ico svg{width:44px;height:44px;color:var(--navy)}
-
-  .faq{padding:2.8rem 0 .5rem}
-  .faq .list{max-width:44rem;margin:1.6rem auto 0;display:grid;gap:.6rem}
-  .faq details{background:#EEEBE3;border-radius:10px}
-  .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1rem 1.1rem;font-weight:700;font-size:1rem}
-  .faq summary::-webkit-details-marker{display:none}
-  .faq summary::after{content:"";flex:none;width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-top:8px solid var(--navy);transition:transform .2s}
-  .faq details[open] summary::after{transform:rotate(180deg)}
-  .faq details p{margin:0;padding:0 1.1rem 1.1rem;color:var(--ink-2);font-size:.97rem}
-
-  footer{border-top:1px solid var(--rule);margin-top:2.4rem}
-  footer .in{max-width:40rem;margin:0 auto;padding:1.3rem 1.1rem 2.2rem;font-size:.76rem;line-height:1.55;color:var(--ink-3)}
-  footer nav{display:flex;gap:1rem;margin-bottom:.7rem;font-size:.82rem}
-  footer p{margin:.5rem 0 0}
+/* Dark footer matching reference */
+footer{background:var(--navy);color:#94A3B8;font-size:.8rem}
+footer .in{max-width:980px;margin:0 auto;padding:2.2rem 1.2rem 2.6rem}
+footer .f-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;padding-bottom:1.1rem;border-bottom:1px solid rgba(255,255,255,.1);margin-bottom:1.1rem}
+footer nav{display:flex;gap:1.25rem;flex-wrap:wrap}
+footer nav a{color:#E2E8F0;font-weight:700;text-decoration:none}
+footer nav a:hover{text-decoration:underline}
+footer b{color:#E2E8F0}
+footer p{margin:.55rem 0;line-height:1.55}
 </style>
 </head>
 <body>
-<div class="stripe" aria-hidden="true"></div>
-<header><div class="in">
-  <a class="mark" href="#" aria-label="My Claim Options">
-    <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#F5C400"/><path d="M9 16.5l4.5 4.5L23 11.5" fill="none" stroke="#12233F" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    <b>My Claim Options</b>
-  </a>
-  <span class="pill">Free · 60 seconds</span>
-</div></header>
+<div class="draft" id="draftbar"></div>
 
-<main>
-  <section class="hero">
-    <h1>Something happen at work? <span>See where you stand.</span></h1>
-    <p>Answer a few quick questions. If your situation fits, a local attorney who handles these cases will reach out — free, with no obligation.</p>
-    <ul class="checks">
-      <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l3.5 3.5L16 6"/></svg>Free to check</li>
-      <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l3.5 3.5L16 6"/></svg>Confidential</li>
-      <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l3.5 3.5L16 6"/></svg>No obligation</li>
-    </ul>
-  </section>
+<div class="hero-wrap">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="hero-inner">
+    <div class="topbar">
+      <a class="mark" href="#" aria-label="My Claim Options">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#16A34A"/><path d="M9 16.5l4.5 4.5L23 11.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <b>My Claim Options</b>
+      </a>
+      <span class="top-pill">Free • 60-Second Check</span>
+    </div>
 
-  <form class="card" id="quiz" novalidate>
-    <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <h1>Hurt on the Job?</h1>
+        <p class="sub">See If a Workplace Claim May Apply</p>
+        <div class="stat-pill">Workers' Comp • Lost Wages • Medical Bills • <span class="hl">Free 60-Second Check</span></div>
+        <div class="mobile-spacer" aria-hidden="true"></div>
+      </div>
 
-    <!-- 1: what happened (branches the quiz) -->
-    <div class="step on" data-step="kind">
-      <p class="q">What best describes what happened?</p>
-      <p class="hint">Pick the closest one.</p>
-      <div class="opts" data-name="kind">
-        <button type="button" class="opt" data-value="work_incident">Something happened while I was working <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 5l5 5-5 5"/></svg></button>
-        <button type="button" class="opt" data-value="pay">I wasn't paid what I'm owed or overtime <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 5l5 5-5 5"/></svg></button>
-        <button type="button" class="opt" data-value="fired">I was fired or let go unfairly <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 5l5 5-5 5"/></svg></button>
-        <button type="button" class="opt" data-value="unfair">I was treated unfairly, harassed, or punished for speaking up <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 5l5 5-5 5"/></svg></button>
-        <button type="button" class="opt" data-value="other">Something else at work <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 5l5 5-5 5"/></svg></button>
+      <div>
+        <form class="card" id="quiz" novalidate>
+          <div class="card-h">
+            <b>See If You Qualify</b>
+            <span>100% Free • No Obligation</span>
+          </div>
+          <div class="card-b">
+            <div class="prog-row">
+              <span class="prog-lbl" id="prog-lbl">Question 1 of 6</span>
+              <div class="segs" id="segs" aria-hidden="true"></div>
+            </div>
+
+            <!-- 1: what happened, picture tiles -->
+            <div class="step on" data-step="kind">
+              <p class="q">What happened at work?</p>
+              <p class="hint">Tap the closest one to begin.</p>
+              <div class="tiles" data-name="kind">
+                <button type="button" class="tile opt-t" data-value="work_incident" aria-label="Something happened while working">
+                  <svg viewBox="0 0 160 120" aria-hidden="true"><rect width="160" height="120" rx="14" fill="#FFF7D6"/><path d="M0 98h160v22H0z" fill="#F5C400" opacity=".32"/><path d="M28 98l14-40 14 40z" fill="#F26B1D"/><path d="M33 84h18M37 72h10" stroke="#fff" stroke-width="5"/><rect x="24" y="96" width="36" height="6" rx="2" fill="#0B1628"/><path d="M78 74c0-20 14-34 32-34s32 14 32 34z" fill="#F5C400" stroke="#0B1628" stroke-width="4" stroke-linejoin="round"/><rect x="72" y="72" width="76" height="10" rx="5" fill="#0B1628"/><path d="M110 40v34" stroke="#0B1628" stroke-width="4"/><path d="M96 46v20M124 46v20" stroke="#D9A900" stroke-width="4" stroke-linecap="round"/></svg>
+                  <span>Something happened while working</span>
+                </button>
+                <button type="button" class="tile opt-t" data-value="pay" aria-label="Pay or overtime problem">
+                  <svg viewBox="0 0 160 120" aria-hidden="true"><rect width="160" height="120" rx="14" fill="#E8F8EE"/><rect x="18" y="34" width="92" height="56" rx="8" fill="#fff" stroke="#16A34A" stroke-width="4"/><circle cx="64" cy="62" r="13" fill="#DCFCE7" stroke="#16A34A" stroke-width="4"/><path d="M64 55v14M60 58h7a3 3 0 0 1 0 6h-6a3 3 0 0 0 0 6h7" stroke="#16A34A" stroke-width="2.4" fill="none"/><circle cx="118" cy="74" r="24" fill="#fff" stroke="#0B1628" stroke-width="4"/><path d="M118 60v14l9 6" stroke="#0B1628" stroke-width="4" stroke-linecap="round" fill="none"/></svg>
+                  <span>Pay or overtime problem</span>
+                </button>
+                <button type="button" class="tile opt-t" data-value="fired" aria-label="Let go unfairly">
+                  <svg viewBox="0 0 160 120" aria-hidden="true"><rect width="160" height="120" rx="14" fill="#EAF0FB"/><path d="M40 52h80l-6 46H46z" fill="#C8955B" stroke="#0B1628" stroke-width="4" stroke-linejoin="round"/><path d="M40 52l-10-12h80l10 12" fill="#DDB07A" stroke="#0B1628" stroke-width="4" stroke-linejoin="round"/><rect x="56" y="24" width="20" height="30" rx="3" fill="#fff" stroke="#0B1628" stroke-width="3.5"/><path d="M90 20c8 0 12 8 8 16l-8 18-8-18c-4-8 0-16 8-16z" fill="#16A34A" stroke="#0B1628" stroke-width="3"/><rect x="66" y="70" width="28" height="10" rx="2" fill="#fff" opacity=".75"/></svg>
+                  <span>Let go unfairly</span>
+                </button>
+                <button type="button" class="tile opt-t" data-value="unfair" aria-label="Treated unfairly or punished for speaking up">
+                  <svg viewBox="0 0 160 120" aria-hidden="true"><rect width="160" height="120" rx="14" fill="#FDECEC"/><path d="M22 30h70a8 8 0 0 1 8 8v28a8 8 0 0 1-8 8H50l-16 14V74H22a8 8 0 0 1-8-8V38a8 8 0 0 1 8-8z" fill="#fff" stroke="#0B1628" stroke-width="4" stroke-linejoin="round"/><path d="M57 40v16M57 63v2" stroke="#DC2626" stroke-width="6" stroke-linecap="round"/><path d="M104 52h36a6 6 0 0 1 6 6v22a6 6 0 0 1-6 6h-6v12l-12-12h-18a6 6 0 0 1-6-6V58a6 6 0 0 1 6-6z" fill="#FECACA" stroke="#0B1628" stroke-width="4" stroke-linejoin="round"/><path d="M112 66h24M112 74h16" stroke="#0B1628" stroke-width="3.5" stroke-linecap="round"/></svg>
+                  <span>Treated unfairly or punished for speaking up</span>
+                </button>
+              </div>
+              <button type="button" class="opt wide" data-value="other" data-name="kind">Something else at work</button>
+              <p class="card-foot">Free, confidential case check • No obligation</p>
+            </div>
+
+            <!-- 2: when -->
+            <div class="step" data-step="when">
+              <p class="q">When did it happen?</p>
+              <p class="hint">Time limits apply, so timing matters.</p>
+              <div class="opts" data-name="when">
+                <button type="button" class="opt" data-value="0-1m">In the last month</button>
+                <button type="button" class="opt" data-value="1-12m">1 to 12 months ago</button>
+                <button type="button" class="opt" data-value="1-2y">1 to 2 years ago</button>
+                <button type="button" class="opt" data-value="2y+">More than 2 years ago</button>
+              </div>
+              <button type="button" class="back">Back</button>
+            </div>
+
+            <!-- 3a: federal / postal -->
+            <div class="step" data-step="federal">
+              <p class="q">Was this a federal government or U.S. Postal Service job?</p>
+              <div class="opts yn" data-name="federal">
+                <button type="button" class="opt" data-value="no">No</button>
+                <button type="button" class="opt" data-value="yes">Yes</button>
+              </div>
+              <button type="button" class="back">Back</button>
+            </div>
+
+            <!-- 3b: pay type -->
+            <div class="step" data-step="status">
+              <p class="q">How were you paid at that job?</p>
+              <div class="opts" data-name="status">
+                <button type="button" class="opt" data-value="employee">Regular paycheck (W-2)</button>
+                <button type="button" class="opt" data-value="contractor">As a contractor (1099)</button>
+                <button type="button" class="opt" data-value="unsure">Not sure</button>
+              </div>
+              <button type="button" class="back">Back</button>
+            </div>
+
+            <!-- 3c: employer type -->
+            <div class="step" data-step="employer">
+              <p class="q">What kind of employer was it?</p>
+              <div class="opts" data-name="employer">
+                <button type="button" class="opt" data-value="private">A private company or business</button>
+                <button type="button" class="opt" data-value="government">A government agency</button>
+                <button type="button" class="opt" data-value="union">A union job</button>
+                <button type="button" class="opt" data-value="other">Other</button>
+              </div>
+              <button type="button" class="back">Back</button>
+            </div>
+
+            <!-- 4: represented -->
+            <div class="step" data-step="lawyer">
+              <p class="q">Do you already have a lawyer for this?</p>
+              <div class="opts yn" data-name="lawyer">
+                <button type="button" class="opt" data-value="no">No</button>
+                <button type="button" class="opt" data-value="yes">Yes</button>
+              </div>
+              <button type="button" class="back">Back</button>
+            </div>
+
+            <!-- 5: state -->
+            <div class="step" data-step="state">
+              <p class="q">What state did this happen in?</p>
+              <p class="hint">Pick the state where it happened, even if you live somewhere else now.</p>
+              <label class="f" for="st">State</label>
+              <select class="t" id="st" name="state" required><option value="">Choose your state</option></select>
+              <p class="err" id="st-err">Please choose a state.</p>
+              <button type="button" class="go" data-next style="margin-top:.8rem">Continue</button>
+              <button type="button" class="back">Back</button>
+            </div>
+
+            <!-- 6: contact + consent -->
+            <div class="step" data-step="contact">
+              <p class="q">Last step: where should we call you?</p>
+              <p class="hint">Only one attorney will contact you. We never sell your details to multiple firms.</p>
+              <div class="in-row">
+                <div><label class="f" for="fn">First name</label><input class="t" id="fn" name="first_name" autocomplete="given-name" required></div>
+                <div><label class="f" for="ln">Last name</label><input class="t" id="ln" name="last_name" autocomplete="family-name" required></div>
+              </div>
+              <label class="f" for="ph">Mobile phone</label>
+              <input class="t" id="ph" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Mobile number" required>
+              <label class="f" for="em">Email</label>
+              <input class="t" id="em" name="email" type="email" inputmode="email" autocomplete="email" required>
+              <p class="err" id="c-err">Please fill in every field with a valid phone and email.</p>
+              <div class="consent">
+                <label><input type="checkbox" id="tcpa" name="tcpa_consent" value="yes" data-tf-element-role="consent-opt-in">
+                  <span id="tcpa-text" data-tf-element-role="consent-opt-in-text">By checking this box and clicking "See my options," I agree that My Claim Options (operated by Lwin Solutions Pro LLC) and <span id="tcpa-parties">one participating law firm</span> may contact me at the number and email I provided about my inquiry, including by calls and text messages that may use automated technology or prerecorded voice. Consent is not a condition of any purchase or service. Message and data rates may apply; message frequency varies. Reply STOP to opt out or HELP for help.</span>
+                </label>
+              </div>
+              <p class="err" id="tcpa-err">Please check the box so an attorney can reach you.</p>
+              <button type="submit" class="go" id="submit">See my options →</button>
+              <p class="secure"><svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="9" width="12" height="8" rx="2"/><path d="M7 9V6a3 3 0 0 1 6 0v3"/></svg>Your information is sent securely.</p>
+              <button type="button" class="back">Back</button>
+            </div>
+
+            <!-- DQ screen -->
+            <div class="step done nofit" data-step="nofit">
+              <h2>Thanks for checking.</h2>
+              <p>Based on your answers, the attorneys we work with aren't able to take this one on.</p>
+              <p id="nofit-why"></p>
+              <p>If you picked something by mistake, you can <a href="" id="restart">start over</a>.</p>
+            </div>
+            <input type="hidden" name="xxTrustedFormCertUrl" id="xxTrustedFormCertUrl">
+          </div>
+        </form>
       </div>
     </div>
-
-    <!-- 2: when -->
-    <div class="step" data-step="when">
-      <p class="q">When did it happen?</p>
-      <p class="hint">Deadlines apply to these cases, so timing matters.</p>
-      <div class="opts" data-name="when">
-        <button type="button" class="opt" data-value="0-1m">In the last month</button>
-        <button type="button" class="opt" data-value="1-12m">1 to 12 months ago</button>
-        <button type="button" class="opt" data-value="1-2y">1 to 2 years ago</button>
-        <button type="button" class="opt" data-value="2y+">More than 2 years ago</button>
-      </div>
-      <button type="button" class="back">Back</button>
-    </div>
-
-    <!-- 3: employment status (work_incident path only) -->
-    <div class="step" data-step="status">
-      <p class="q">How were you paid at that job?</p>
-      <div class="opts" data-name="status">
-        <button type="button" class="opt" data-value="employee">Regular paycheck (W-2 employee)</button>
-        <button type="button" class="opt" data-value="contractor">As a contractor (1099)</button>
-        <button type="button" class="opt" data-value="unsure">Not sure</button>
-      </div>
-      <button type="button" class="back">Back</button>
-    </div>
-
-    <!-- federal job (work_incident only). Federal workers fall under a separate federal
-         program, not state workers' comp — compclaimcounsel.com disqualifies on this too. -->
-    <div class="step" data-step="federal">
-      <p class="q">Was this while working for the federal government or the U.S. Postal Service?</p>
-      <div class="opts" data-name="federal">
-        <button type="button" class="opt" data-value="no">No</button>
-        <button type="button" class="opt" data-value="yes">Yes</button>
-      </div>
-      <button type="button" class="back">Back</button>
-    </div>
-
-    <!-- employer type + size (employment path only) — same questions justiceguys.com asks -->
-    <div class="step" data-step="employer">
-      <p class="q">What kind of employer was it?</p>
-      <div class="opts" data-name="employer">
-        <button type="button" class="opt" data-value="private">A private company or business</button>
-        <button type="button" class="opt" data-value="government">A government agency</button>
-        <button type="button" class="opt" data-value="union">A union job</button>
-        <button type="button" class="opt" data-value="other">Other</button>
-      </div>
-      <button type="button" class="back">Back</button>
-    </div>
-    <div class="step" data-step="size">
-      <p class="q">About how many people work for the company, counting all locations?</p>
-      <div class="opts" data-name="size">
-        <button type="button" class="opt" data-value="1-10">1 to 10</button>
-        <button type="button" class="opt" data-value="11-50">11 to 50</button>
-        <button type="button" class="opt" data-value="51-500">51 to 500</button>
-        <button type="button" class="opt" data-value="500+">More than 500</button>
-        <button type="button" class="opt" data-value="unsure">Not sure</button>
-      </div>
-      <button type="button" class="back">Back</button>
-    </div>
-
-    <!-- 4: missed work (work_incident) / still employed (employment) -->
-    <div class="step" data-step="missed">
-      <p class="q">Have you had to miss work because of it?</p>
-      <div class="opts" data-name="missed">
-        <button type="button" class="opt" data-value="yes">Yes</button>
-        <button type="button" class="opt" data-value="no">No</button>
-      </div>
-      <button type="button" class="back">Back</button>
-    </div>
-    <div class="step" data-step="still">
-      <p class="q">Do you still work there?</p>
-      <div class="opts" data-name="still">
-        <button type="button" class="opt" data-value="yes">Yes, I still work there</button>
-        <button type="button" class="opt" data-value="no">No, not anymore</button>
-      </div>
-      <button type="button" class="back">Back</button>
-    </div>
-
-    <!-- 5: represented -->
-    <div class="step" data-step="lawyer">
-      <p class="q">Do you already have a lawyer for this?</p>
-      <div class="opts" data-name="lawyer">
-        <button type="button" class="opt" data-value="no">No</button>
-        <button type="button" class="opt" data-value="yes">Yes</button>
-      </div>
-      <button type="button" class="back">Back</button>
-    </div>
-
-    <!-- 6: state -->
-    <div class="step" data-step="state">
-      <p class="q">What state did this happen in?</p>
-      <label class="f" for="st">State</label>
-      <select class="t" id="st" name="state" required>
-        <option value="">Choose your state</option>
-      </select>
-      <p class="err" id="st-err">Please choose a state.</p>
-      <button type="button" class="go" data-next>Continue</button>
-      <button type="button" class="back">Back</button>
-    </div>
-
-    <!-- short description (optional). Goes to the CRM only — never to the pixel. -->
-    <div class="step" data-step="story">
-      <p class="q">In a sentence or two, what happened?</p>
-      <p class="hint">Optional, but it helps the attorney understand your situation before they call.</p>
-      <label class="f" for="sy">What happened</label>
-      <textarea class="t" id="sy" name="description" rows="4" maxlength="600"></textarea>
-      <button type="button" class="go" data-next>Continue</button>
-      <button type="button" class="back">Back</button>
-    </div>
-
-    <!-- 7: contact + consent -->
-    <div class="step" data-step="contact">
-      <p class="q">Last step — where should we reach you?</p>
-      <p class="hint">Only one attorney will contact you. We never sell your details to multiple firms.</p>
-      <div class="in-row">
-        <div><label class="f" for="fn">First name</label><input class="t" id="fn" name="first_name" autocomplete="given-name" required></div>
-        <div><label class="f" for="ln">Last name</label><input class="t" id="ln" name="last_name" autocomplete="family-name" required></div>
-      </div>
-      <label class="f" for="ph">Mobile phone</label>
-      <input class="t" id="ph" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(555) 555-5555" required>
-      <label class="f" for="em">Email</label>
-      <input class="t" id="em" name="email" type="email" inputmode="email" autocomplete="email" required>
-      <p class="err" id="c-err">Please fill in every field with a valid phone and email.</p>
-
-      <div class="consent">
-        <label><input type="checkbox" id="tcpa" name="tcpa_consent" value="yes" data-tf-element-role="consent-opt-in">
-          <span id="tcpa-text" data-tf-element-role="consent-opt-in-text">By checking this box and clicking "See my options," I agree that My Claim Options (operated by Lwin Solutions Pro LLC) and <span id="tcpa-parties">one participating law firm</span> may contact me at the number and email I provided about my inquiry, including by calls and text messages that may use automated technology or prerecorded voice. Consent is not a condition of any purchase or service. Message and data rates may apply; message frequency varies. Reply STOP to opt out or HELP for help.</span>
-        </label>
-      </div>
-      <p class="err" id="tcpa-err">Please check the box so an attorney can reach you.</p>
-
-      <button type="submit" class="go" id="submit">See my options</button>
-      <button type="button" class="back">Back</button>
-    </div>
-
-    <!-- done -->
-    <div class="step done" data-step="done">
-      <div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
-      <h2>Thanks — you're all set.</h2>
-      <p>If your situation fits, an attorney who handles these cases will reach out shortly, usually by phone. Keep your phone nearby.</p>
-      <p>There's no cost to talk with them and no obligation.</p>
-    </div>
-
-    <!-- shown instead of "done" when the answers disqualify. The lead has still been sent. -->
-    <div class="step done nofit" data-step="nofit">
-      <h2>Thanks for checking.</h2>
-      <p>Based on your answers, the attorneys we work with aren't able to take this one on.</p>
-      <p id="nofit-why"></p>
-      <p>If you picked something by mistake, you can <a href="" id="restart">start over</a>.</p>
-    </div>
-
-    <!-- hidden: everything a buyer and a TCPA audit needs -->
-    <input type="hidden" name="xxTrustedFormCertUrl" id="xxTrustedFormCertUrl">
-  </form>
-
-  <section class="how">
-    <h2>How it works</h2>
-    <ol>
-      <li><span><b>Answer a few questions.</b> About a minute, on your phone.</span></li>
-      <li><span><b>We check it against what local firms handle.</b> Not every situation is a fit — we'll only pass yours on if it is.</span></li>
-      <li><span><b>One attorney reaches out.</b> Not a crowd of them. The conversation is free and you decide what happens next.</span></li>
-    </ol>
-  </section>
-</main>
-
-<section class="cases"><div class="wide">
-  <h2>We help workers take the next step when something goes wrong at work.</h2>
-  <p class="lede">A short paycheck, an unfair firing, or something that happened on the job. You don't have to sort it out alone. Answer a few questions and, if your situation fits, one attorney who handles these cases will reach out.</p>
-  <ul class="grid">
-    <li><h3>Workers' Compensation</h3><span class="ico"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 31a15 15 0 0 1 30 0"/><path d="M5 31h38v5H5z"/><path d="M19 17v9M29 17v9"/><path d="M19 17a15 15 0 0 1 10 0"/></svg></span></li>
-    <li><h3>Wrongful Termination</h3><span class="ico"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="18" width="26" height="18" rx="3"/><path d="M14 18v-3a3 3 0 0 1 3-3h4a3 3 0 0 1 3 3v3"/><path d="M34 27h9m-3.5-3.5L43 27l-3.5 3.5"/></svg></span></li>
-    <li><h3>Unpaid Wages</h3><span class="ico"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="14" width="36" height="20" rx="3"/><circle cx="24" cy="24" r="4.5"/><path d="M8 40L40 8"/></svg></span></li>
-    <li><h3>Overtime</h3><span class="ico"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="21" cy="27" r="13"/><path d="M21 20v7l5 3"/><path d="M38 6v10m-5-5h10"/></svg></span></li>
-    <li><h3>Retaliation</h3><span class="ico"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 20v8h6l15 8V12l-15 8z"/><path d="M14 28l2 9h5l-2-8"/><path d="M35 18a8 8 0 0 1 0 12"/></svg></span></li>
-    <li><h3>Harassment</h3><span class="ico"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10h34v22H23l-8 7v-7H7z"/><path d="M24 15v9"/><path d="M24 28.5v.5"/></svg></span></li>
-    <li><h3>Discrimination</h3><span class="ico"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 8v32M15 40h18M10 14h28"/><path d="M10 14L5 25h10z"/><path d="M38 14l-5 11h10z"/></svg></span></li>
-    <li><h3>Final Paycheck</h3><span class="ico"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="12" width="36" height="24" rx="3"/><path d="M6 15l18 12 18-12"/></svg></span></li>
-  </ul>
-</div></section>
-
-<section class="faq"><div class="wide">
-  <h2>Frequently Asked Questions</h2>
-  <div class="list">
-    <details><summary>Does this cost anything?</summary><p>No. Checking is free, and so is the conversation with the attorney.</p></details>
-    <details><summary>Are you a law firm?</summary><p>No. My Claim Options is not a law firm and doesn't give legal advice. We connect people with independent attorneys who handle these cases.</p></details>
-    <details><summary>How soon will an attorney reach out?</summary><p>If your situation fits, an attorney will reach out shortly after you finish, usually by phone. Keep your phone nearby.</p></details>
-    <details><summary>What if it happened in a different state from where I live now?</summary><p>That's fine. What matters is the state where it happened, so pick that state when the questions ask.</p></details>
-    <details><summary>Do I have to sign anything?</summary><p>No. Checking doesn't commit you to anything. With your consent, we share your answers with one attorney, and you decide whether to work with them.</p></details>
   </div>
+</div>
+
+<!-- Overlapping floating trust pill matching MVA reference -->
+<div class="trust-float-wrap">
+  <div class="trust-float">
+    <div class="tf-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>
+      Independent Attorneys
+      <span>Local state-licensed firms</span>
+    </div>
+    <div class="tf-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+      Private &amp; Secure
+      <span>Your details stay protected</span>
+    </div>
+    <div class="tf-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+      100% Free Check
+      <span>Zero cost, no obligation</span>
+    </div>
+  </div>
+</div>
+
+<!-- How It Works section matching Fathom MVA reference -->
+<section class="how-sec">
+  <div class="sec-in">
+    <h2 class="sec-title">How It Works</h2>
+    <div class="sec-line"></div>
+    <div class="how-grid">
+      <div class="how-card">
+        <div class="how-num">1</div>
+        <div class="how-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
+        <h3>Submit Your Details</h3>
+        <p>Complete the quick 60-second assessment right from a phone or computer. No paperwork.</p>
+      </div>
+      <div class="how-card">
+        <div class="how-num">2</div>
+        <div class="how-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg></div>
+        <h3>Eligibility Review</h3>
+        <p>Not every situation is a fit. Basic timing, state, and job details are checked first.</p>
+      </div>
+      <div class="how-card">
+        <div class="how-num">3</div>
+        <div class="how-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+        <h3>Speak With a Lawyer</h3>
+        <p>One participating local attorney reaches out for a free call to discuss what options apply.</p>
+      </div>
+    </div>
+
+    <div class="cta-banner">
+      <h3>See What Workplace Claim Options May Apply</h3>
+      <div class="cta-right">
+        <a class="cta-btn" href="#quiz">See If You Qualify <span class="arr">→</span></a>
+        <span class="cta-sub">100% Free • No Obligation</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="blk">
+  <p class="eyebrow">What we help with</p>
+  <h2 class="big">When something goes wrong at work, independent legal options may be available.</h2>
+  <ul class="chips">
+    <li>Workers' Compensation</li><li>Wrongful Termination</li><li>Unpaid Wages</li><li>Overtime</li>
+    <li>Retaliation</li><li>Harassment</li><li>Discrimination</li><li>Final Paycheck</li>
+  </ul>
+</section>
+
+<section class="faq-wrap"><div class="blk">
+  <h2 class="big">Frequently asked questions</h2>
+  <details><summary>Does this cost anything?</summary><p>No. Checking is free, and so is the initial consultation with the participating attorney.</p></details>
+  <details><summary>Are you a law firm?</summary><p>No. My Claim Options is not a law firm and does not provide legal advice. We connect people with independent attorneys who handle workplace matters.</p></details>
+  <details><summary>How does an attorney reach out?</summary><p>If a situation fits what participating firms handle, one local firm reaches out shortly after submission, usually by phone.</p></details>
+  <details><summary>What if the incident happened in a different state from where a person lives now?</summary><p>Pick the state where the workplace incident happened when asked. State rules depend on where the work took place.</p></details>
+  <details><summary>Is there any obligation to sign up?</summary><p>No. Checking does not commit anyone to anything. With consent, details are shared with one participating attorney, and the caller decides what to do next.</p></details>
 </div></section>
 
 <footer><div class="in">
-  <nav><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms</a><a href="partners.html">Marketing Partners</a></nav>
-  <p><b>My Claim Options is not a law firm and does not provide legal advice.</b> It is a free service operated by Lwin Solutions Pro LLC that connects people with independent attorneys who pay to advertise here. Submitting this form does not create an attorney-client relationship. No outcome is promised; every situation is different.</p>
-  <p>Attorney advertising. Lwin Solutions Pro LLC · 2710 NW 115th Terrace, Coral Springs, FL 33065</p>
+  <div class="f-top">
+    <a class="mark" href="#" aria-label="My Claim Options">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#16A34A"/><path d="M9 16.5l4.5 4.5L23 11.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <b>My Claim Options</b>
+    </a>
+    <nav><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms</a><a href="partners.html">Marketing Partners</a></nav>
+  </div>
+  <p><b>Disclaimer:</b> My Claim Options is not a law firm and does not provide legal advice. It is a free service operated by Lwin Solutions Pro LLC that connects individuals with independent attorneys who pay to advertise here. Submitting this form does not create an attorney-client relationship. Eligibility checks are informational only and do not guarantee acceptance, representation, or compensation; outcomes vary by case.</p>
+  <p>Dramatized scenes and 3D illustrations are for illustrative purposes only and do not depict actual events or clients. Attorney advertising. Lwin Solutions Pro LLC · 2710 NW 115th Terrace, Coral Springs, FL 33065</p>
+  <p>This site is not part of Facebook or Meta Platforms, Inc., and is not endorsed by Facebook in any way.</p>
 </div></footer>
 
 <script>
 (function () {
-  var C = window.JCC_CONFIG;
+  var C = window.MCO_CONFIG;
+  if (!C.DRAFT) document.getElementById('draftbar').remove();
   var form = document.getElementById('quiz');
-  var steps = Array.prototype.slice.call(form.querySelectorAll('.step'));
-  var bar = document.getElementById('bar');
-  var answers = {};
-  var history = [];
-
+  var steps = [].slice.call(form.querySelectorAll('.step'));
+  var segs = document.getElementById('segs');
+  var progLbl = document.getElementById('prog-lbl');
+  var answers = {}, hist = [];
   var STATES = ['Alabama','Alaska','Arizona','Arkansas','California','Colorado','Connecticut','Delaware','District of Columbia','Florida','Georgia','Hawaii','Idaho','Illinois','Indiana','Iowa','Kansas','Kentucky','Louisiana','Maine','Maryland','Massachusetts','Michigan','Minnesota','Mississippi','Missouri','Montana','Nebraska','Nevada','New Hampshire','New Jersey','New Mexico','New York','North Carolina','North Dakota','Ohio','Oklahoma','Oregon','Pennsylvania','Rhode Island','South Carolina','South Dakota','Tennessee','Texas','Utah','Vermont','Virginia','Washington','West Virginia','Wisconsin','Wyoming'];
   var sel = document.getElementById('st');
   STATES.forEach(function (s) { var o = document.createElement('option'); o.value = s; o.textContent = s; sel.appendChild(o); });
   document.getElementById('tcpa-parties').innerHTML = C.CONSENT_PARTIES;
 
-  // The two branches share steps but differ in the middle.
   function route() {
     var r = ['kind', 'when'];
-    if (answers.kind === 'work_incident') r.push('status', 'federal', 'missed');
-    else if (answers.kind === 'pay' || answers.kind === 'fired' || answers.kind === 'unfair') r.push('employer', 'size', 'still');
-    r.push('lawyer', 'state', 'story', 'contact');
+    if (answers.kind === 'work_incident') r.push('federal', 'status');
+    else if (answers.kind === 'pay' || answers.kind === 'fired' || answers.kind === 'unfair') r.push('employer');
+    r.push('lawyer', 'state', 'contact');
     return r;
   }
-
+  function drawSegs(name) {
+    var r = route(), n = Math.max(r.length, 6), i = r.indexOf(name);
+    if (name === 'nofit') i = n;
+    progLbl.textContent = name === 'nofit' ? 'Complete' : ('Question ' + (i + 1) + ' of ' + r.length);
+    segs.innerHTML = '';
+    for (var k = 0; k < n; k++) { var e = document.createElement('i'); if (k <= i) e.className = 'on'; segs.appendChild(e); }
+  }
   function show(name) {
     steps.forEach(function (s) { s.classList.toggle('on', s.dataset.step === name); });
-    var r = route();
-    var i = r.indexOf(name);
-    bar.style.width = (name === 'done' || name === 'nofit' ? 100 : Math.round(((i + 1) / (r.length + 1)) * 100)) + '%';
-    window.scrollTo({ top: form.getBoundingClientRect().top + window.scrollY - 12, behavior: 'smooth' });
+    drawSegs(name);
+    var top = form.getBoundingClientRect().top + window.scrollY - 24;
+    if (Math.abs(window.scrollY - top) > 60 && window.scrollY > top) window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
   }
+  function next(from) { var r = route(); hist.push(from); show(r[r.indexOf(from) + 1]); }
+  drawSegs('kind');
 
-  function next(from) {
-    var r = route();
-    var i = r.indexOf(from);
-    history.push(from);
-    show(r[i + 1]);
-  }
-
-  // Option buttons: record the answer and advance.
   form.addEventListener('click', function (e) {
-    var opt = e.target.closest('.opt');
-    if (opt) {
-      var group = opt.parentElement;
-      group.querySelectorAll('.opt').forEach(function (b) { b.classList.remove('sel'); });
+    var opt = e.target.closest('.opt, .tile');
+    if (opt && !opt.classList.contains('go')) {
+      var name = opt.dataset.name || opt.parentElement.dataset.name;
+      form.querySelectorAll('[data-name="' + name + '"] .opt, [data-name="' + name + '"] .tile, .opt[data-name="' + name + '"]').forEach(function (b) { b.classList.remove('sel'); });
       opt.classList.add('sel');
-      answers[group.dataset.name] = opt.dataset.value;
-      track('quiz_' + group.dataset.name);
-      setTimeout(function () { next(opt.closest('.step').dataset.step); }, 160);
+      answers[name] = opt.dataset.value;
+      track('quiz_' + name);
+      if (name === 'kind') track('quiz_start');
+      setTimeout(function () { next(opt.closest('.step').dataset.step); }, 170);
       return;
     }
-    if (e.target.classList.contains('back')) {
-      var prev = history.pop();
-      if (prev) show(prev);
-      return;
-    }
+    if (e.target.classList.contains('back')) { var prev = hist.pop(); if (prev) show(prev); return; }
     if (e.target.hasAttribute('data-next')) {
       var from = e.target.closest('.step').dataset.step;
       if (from === 'state') {
@@ -445,13 +575,6 @@
     }
   });
 
-  // Qualification is tagged, never used to block: Dewei's rule is to capture disqualified
-  // leads too. Buyers only receive rows where qualified === "yes". Like compclaimcounsel.com,
-  // the "not a fit" message only appears after the lead is sent.
-  // Hard disqualifiers mirror Dewei's example funnels (Sept 2026):
-  //   compclaimcounsel.com: not hurt at work, 2+ years ago, federal/USPS job, already has a lawyer
-  //   justiceguys.com: not private-sector ("private companies" only)
-  // Flags don't disqualify — the buyer decides (e.g. some state laws only cover larger employers).
   function qualify() {
     var reasons = [], flags = [];
     if (answers.lawyer === 'yes') reasons.push('already_represented');
@@ -461,13 +584,10 @@
     if (answers.employer === 'government') reasons.push('government_employer');
     if (answers.employer === 'union') reasons.push('union_job');
     if (answers.kind === 'other') reasons.push('needs_review');
-    if (answers.size === '1-10') flags.push('small_employer');
     if (answers.employer === 'other') flags.push('employer_type_other');
     if (answers.status === 'unsure') flags.push('pay_type_unsure');
     return { qualified: reasons.length ? 'no' : 'yes', reasons: reasons.join(','), flags: flags.join(',') };
   }
-
-  // Plain-language line for the "not a fit" screen. Only the first reason is shown.
   var WHY = {
     already_represented: "Since you already have a lawyer, it's best to keep working with them.",
     outside_time_window: 'Most of these cases have to be started within a set time, and this one may be past it.',
@@ -477,132 +597,72 @@
     union_job: 'Union jobs usually go through the union first.',
     needs_review: ''
   };
-
-  function caseType() {
-    return answers.kind === 'work_incident' ? 'workers_comp'
-      : (answers.kind === 'other' ? 'other' : 'employment');
-  }
-
+  function caseType() { return answers.kind === 'work_incident' ? 'workers_comp' : (answers.kind === 'other' ? 'other' : 'employment'); }
   function params() {
     var p = new URLSearchParams(location.search), o = {};
-    ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid','ad_id','adset_id','campaign_id'].forEach(function (k) {
-      if (p.get(k)) o[k] = p.get(k);
-    });
+    ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid','ad_id','adset_id','campaign_id'].forEach(function (k) { if (p.get(k)) o[k] = p.get(k); });
     return o;
   }
-
   function validPhone(v) { return v.replace(/\D/g, '').replace(/^1/, '').length === 10; }
   function validEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
 
   form.addEventListener('submit', function (e) {
     e.preventDefault();
-    var fn = form.first_name.value.trim(), ln = form.last_name.value.trim();
-    var ph = form.phone.value.trim(), em = form.email.value.trim();
+    var fn = form.first_name.value.trim(), ln = form.last_name.value.trim(), ph = form.phone.value.trim(), em = form.email.value.trim();
     var ok = fn && ln && validPhone(ph) && validEmail(em);
     document.getElementById('c-err').classList.toggle('show', !ok);
     var consent = document.getElementById('tcpa').checked;
     document.getElementById('tcpa-err').classList.toggle('show', !consent);
     if (!ok || !consent) return;
-
-    var btn = document.getElementById('submit');
-    btn.disabled = true; btn.textContent = 'Sending…';
-
-    var q = qualify();
-    var p = params();
+    var btn = document.getElementById('submit'); btn.disabled = true; btn.textContent = 'Sending…';
+    var q = qualify(), p = params();
     var quizAnswers = [
-      ['What happened', answers.kind],
-      ['When it happened', answers.when],
-      ['Pay status', answers.status],
-      ['Missed work', answers.missed],
-      ['Still employed', answers.still],
-      ['Federal or postal job', answers.federal],
-      ['Employer type', answers.employer],
-      ['Employer size', answers.size],
-      ['Already has a lawyer', answers.lawyer],
-      ['State', answers.state],
-      ['In their words', form.description.value.trim()],
-      ['Disqualify reasons', q.reasons],
-      ['Review flags', q.flags],
-      ['Submitted at', new Date().toISOString()],
+      ['What happened', answers.kind], ['When it happened', answers.when], ['Pay status', answers.status],
+      ['Federal or postal job', answers.federal], ['Employer type', answers.employer], ['Already has a lawyer', answers.lawyer],
+      ['State', answers.state], ['Disqualify reasons', q.reasons], ['Review flags', q.flags], ['Submitted at', new Date().toISOString()],
       ['Landing page', /^https?:$/.test(location.protocol) ? location.origin + location.pathname : ''],
-      ['UTM campaign', p.utm_campaign || ''],
-      ['UTM content', p.utm_content || ''],
-      ['Ad id', p.ad_id || '']
+      ['UTM campaign', p.utm_campaign || ''], ['UTM content', p.utm_content || ''], ['Ad id', p.ad_id || '']
     ].filter(function (r) { return r[1]; }).map(function (r) { return r[0] + ': ' + r[1]; }).join('\n');
-
-
     var payload = Object.assign({
-      first_name: fn, last_name: ln, phone: ph, email: em,
-      state: answers.state,
-      case_type: caseType(),
-      situation: answers.kind,
-      when_it_happened: answers.when,
-      pay_status: answers.status || '',
-      missed_work: answers.missed || '',
-      still_employed: answers.still || '',
-      federal_job: answers.federal || '',
-      employer_type: answers.employer || '',
-      employer_size: answers.size || '',
-      has_lawyer: answers.lawyer,
-      description: form.description.value.trim(),
-      qualified: q.qualified,
-      dq_reasons: q.reasons,
-      review_flags: q.flags,
+      first_name: fn, last_name: ln, phone: ph, email: em, state: answers.state,
+      case_type: caseType(), situation: answers.kind, when_it_happened: answers.when,
+      pay_status: answers.status || '', missed_work: '', still_employed: '', federal_job: answers.federal || '',
+      employer_type: answers.employer || '', employer_size: '', has_lawyer: answers.lawyer, description: '',
+      qualified: q.qualified, dq_reasons: q.reasons, review_flags: q.flags,
       tcpa_consent: 'yes',
       tcpa_consent_text: document.getElementById('tcpa-text').textContent.replace(/\s+/g, ' ').trim(),
       trustedform_cert_url: document.getElementById('xxTrustedFormCertUrl').value || '',
       landing_page: /^https?:$/.test(location.protocol) ? location.origin + location.pathname : '',
-      submitted_at: new Date().toISOString(),
-      user_agent: navigator.userAgent,
-      quiz_answers: quizAnswers,
-      source_brand: C.BRAND
+      submitted_at: new Date().toISOString(), user_agent: navigator.userAgent,
+      quiz_answers: quizAnswers, source_brand: C.BRAND
     }, p);
-
     send(payload).then(function () {
-      // Deliberately generic event name and no answer data: no quiz answers reach Meta.
       track('Lead', true);
-      history = [];
-      if (q.qualified === 'yes') { show('done'); return; }
+      hist = [];
+      if (q.qualified === 'yes') {
+        try { sessionStorage.setItem('mco_lead', JSON.stringify({ first_name: fn, phone: ph, email: em, case_type: caseType() })); } catch (x) {}
+        location.href = C.THANK_YOU_URL;
+        return;
+      }
       document.getElementById('nofit-why').textContent = WHY[q.reasons.split(',')[0]] || '';
       show('nofit');
     });
   });
-
-  document.getElementById('restart').addEventListener('click', function (e) {
-    e.preventDefault();
-    location.reload();
-  });
+  document.getElementById('restart').addEventListener('click', function (e) { e.preventDefault(); location.reload(); });
 
   function send(data) {
-    if (!C.SUBMIT_ENDPOINT) {
-      console.warn('[MCO] SUBMIT_ENDPOINT not set — lead not sent', data);
-      return Promise.resolve();
-    }
-    return fetch(C.SUBMIT_ENDPOINT, {
-      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data)
-    }).catch(function () {
-      // If the endpoint rejects the CORS preflight, fall back to a simple form post the browser allows.
-      var body = new URLSearchParams();
-      Object.keys(data).forEach(function (k) { body.append(k, data[k]); });
-      return fetch(C.SUBMIT_ENDPOINT, { method: 'POST', mode: 'no-cors', body: body });
-    }).catch(function () {});
+    if (!C.SUBMIT_ENDPOINT) { console.warn('[MCO] SUBMIT_ENDPOINT not set, lead not sent', data); return Promise.resolve(); }
+    return fetch(C.SUBMIT_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
+      .catch(function () { var b = new URLSearchParams(); Object.keys(data).forEach(function (k) { b.append(k, data[k]); }); return fetch(C.SUBMIT_ENDPOINT, { method: 'POST', mode: 'no-cors', body: b }); })
+      .catch(function () {});
   }
-
-  function track(name, standard) {
-    if (!window.fbq) return;
-    if (standard) fbq('track', name); else fbq('trackCustom', name);
-  }
-
-  // Meta pixel (only when configured)
+  function track(name, standard) { if (!window.fbq) return; if (standard) fbq('track', name); else fbq('trackCustom', name); }
   if (C.META_PIXEL_ID) {
     !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
     fbq('init', C.META_PIXEL_ID); fbq('track', 'PageView');
   }
-
-  // TrustedForm certificate (records consent, page, timestamp and IP for TCPA defense)
-  if (C.TRUSTEDFORM) {
-    var tf = document.createElement('script');
-    tf.async = true;
+  if (C.TRUSTEDFORM && !C.DRAFT) {
+    var tf = document.createElement('script'); tf.async = true;
     tf.src = 'https://api.trustedform.com/trustedform.js?field=xxTrustedFormCertUrl&use_tagged_consent=true&l=' + new Date().getTime() + Math.random();
     document.body.appendChild(tf);
   }
