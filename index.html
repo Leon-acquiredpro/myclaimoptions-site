@@ -5,6 +5,7 @@
 <meta name="facebook-domain-verification" content="fsibcgo6hw1c1m80dps94z6joo5lpc" />
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%2316A34A'/><path d='M9 16.5l4.5 4.5L23 11.5' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/></svg>">
 <title>My Claim Options | Free 60-second workplace check</title>
 <meta name="description" content="Problem at work? Answer a few quick questions to see what legal options may apply. Free, confidential, no obligation. Not a law firm.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -65,7 +66,11 @@ a{color:inherit}
 .mark{display:inline-flex;align-items:center;gap:.5rem;text-decoration:none;white-space:nowrap}
 .mark svg{width:28px;height:28px;flex:none}
 .mark b{font-family:Archivo,sans-serif;font-weight:800;font-size:.98rem;letter-spacing:.03em;text-transform:uppercase;color:#fff}
-.top-pill{font-size:.76rem;font-weight:700;color:#CBD5E1;background:rgba(11,22,40,.68);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:.3rem .75rem;backdrop-filter:blur(6px);white-space:nowrap}
+.top-pill{font-size:.76rem;font-weight:700;color:#CBD5E1;background:rgba(11,22,40,.68);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:.3rem .75rem;backdrop-filter:blur(6px);white-space:nowrap;flex:none}
+@media(max-width:430px){
+  .mark b{font-size:.86rem}
+  .top-pill{font-size:.68rem;padding:.26rem .5rem}
+}
 
 /* Two-column desktop hero grid */
 .hero-grid{display:grid;grid-template-columns:1fr;gap:.9rem;align-items:start}
@@ -165,7 +170,7 @@ label.f{display:block;font-weight:700;font-size:.88rem;margin:.65rem 0 .25rem;co
 .t{width:100%;padding:.8rem .85rem;border:1.5px solid #CBD5E1;border-radius:12px;background:#fff;font-size:1rem;transition:border-color .12s}
 .t:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px var(--green-glow)}
 .in-row{display:grid;grid-template-columns:1fr 1fr;gap:.55rem}
-.consent{margin:.85rem 0 .65rem;background:var(--paper);border:1px solid var(--rule);border-radius:12px;padding:.75rem .8rem;font-size:.74rem;line-height:1.45;color:var(--ink-2)}
+.consent{margin:.85rem 0 .65rem;background:var(--paper);border:1px solid var(--rule);border-radius:12px;padding:.75rem .8rem;font-size:.78rem;line-height:1.45;color:var(--ink-2)}
 .consent label{display:flex;gap:.55rem;align-items:flex-start;cursor:pointer}
 .consent input{width:20px;height:20px;flex:none;margin-top:2px;accent-color:var(--green)}
 .consent a{color:var(--navy);font-weight:700;text-decoration:underline;word-break:break-word}
