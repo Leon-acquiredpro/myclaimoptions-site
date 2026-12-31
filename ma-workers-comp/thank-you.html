@@ -8,10 +8,10 @@
 <meta name="robots" content="noindex,nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
-<!-- My Claim Options thank-you page, Massachusetts workers' compensation draft for Markey Law Partners, P.C. Firm wording pending approval. -->
+<!-- My Claim Options thank-you page, Massachusetts workers' compensation for Markey Law Partners, P.C. -->
 <script>
   window.MCO_TY = {
-    DRAFT: true,
+    DRAFT: false,
     META_PIXEL_ID: ''
   };
 </script>
@@ -20,7 +20,6 @@
 *{box-sizing:border-box}
 body{margin:0;background:#fff;color:var(--ink);font-family:"Atkinson Hyperlegible",system-ui,sans-serif;font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased}
 button,input,textarea{font:inherit;color:inherit}a{color:inherit}
-.draft{background:#B42318;color:#fff;text-align:center;font:700 12px/1.3 system-ui;padding:6px 10px}
 header{background:var(--navy);color:#fff}
 header .in{max-width:44rem;margin:0 auto;padding:.85rem 1.1rem;display:flex;align-items:center;gap:.55rem}
 header svg{width:30px;height:30px}
@@ -51,7 +50,6 @@ footer .in{max-width:44rem;margin:0 auto;padding:1.5rem 1.1rem 2rem}footer nav{d
 </style>
 </head>
 <body>
-<div class="draft" id="draftbar">DRAFT. Firm wording pending approval. This page is not live.</div>
 <header><div class="in">
   <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#16A34A"/><path d="M9 16.5l4.5 4.5L23 11.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
   <b>My Claim Options</b>
@@ -93,7 +91,6 @@ footer .in{max-width:44rem;margin:0 auto;padding:1.5rem 1.1rem 2rem}footer nav{d
 <script>
 (function () {
   var C = window.MCO_TY;
-  if (!C.DRAFT) document.getElementById('draftbar').remove();
 
   var lead = {}; try { lead = JSON.parse(sessionStorage.getItem('mco_ma_lead') || '{}'); } catch (e) {}
   if (lead.first_name) document.getElementById('hi').textContent = "You're all set, " + lead.first_name + '.';
